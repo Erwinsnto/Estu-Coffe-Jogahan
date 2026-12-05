@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estu Coffee | Kopi Spesialti Lereng Magelang</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Konfigurasi Tema Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cream: '#FAF7F2',
+                            sand: '#EFEAE1',
+                            espresso: '#231A16',
+                            roast: '#3D2B22',
+                            terracotta: '#B85D3B',
+                            forest: '#2E473B',
+                            gold: '#C89B54'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Utility */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C89B54;
+            border-radius: 4px;
+        }
+        .tab-active {
+            background-color: #231A16;
+            color: #FAF7F2;
+            border-color: #231A16;
+        }
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+
+<style id="estu-redesign-layer">
+:root{scroll-padding-top:92px}
+body{background:#f7f3ec!important;color:#241a15}
+.glass-nav{background:rgba(250,247,242,.94)!important;border-bottom:1px solid rgba(36,26,21,.10);box-shadow:0 8px 30px rgba(36,26,21,.045)}
+header .h-20{height:76px}
+section{scroll-margin-top:90px}
+h1,h2,h3{letter-spacing:-.025em}
+#storefront-view section{position:relative}
+#storefront-view section:nth-of-type(even){background-image:radial-gradient(rgba(184,93,59,.055) .7px,transparent .7px);background-size:18px 18px}
+#katalog{background:#f0e9dd!important}
+#product-grid>div{border-radius:26px!important;border-color:rgba(48,36,29,.09)!important;box-shadow:0 10px 30px rgba(40,29,22,.055);transition:transform .25s,box-shadow .25s}
+#product-grid>div:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(40,29,22,.12)}
+#product-grid img{transition:transform .5s}
+#product-grid button,#cart-drawer button{transition:all .2s}
+#katalog .filter-btn{padding:.65rem 1rem;border-radius:999px}
+#estu-search,#estu-sort{border:1px solid rgba(35,26,22,.14);background:#fff;border-radius:14px;padding:12px 14px;font-size:13px;outline:none}
+#estu-search:focus,#estu-sort:focus{border-color:#b85d3b;box-shadow:0 0 0 3px rgba(184,93,59,.12)}
+.estu-feature-card{background:linear-gradient(145deg,#fff,#f5efe5);border:1px solid rgba(35,26,22,.09);border-radius:26px;box-shadow:0 12px 30px rgba(35,26,22,.06)}
+.estu-pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 11px;background:#e9eee8;color:#2e473b;font-size:11px;font-weight:800}
+.estu-input{width:100%;border:1px solid rgba(35,26,22,.15);border-radius:12px;padding:11px 13px;background:#fff;font-size:13px;outline:none}
+.estu-input:focus{border-color:#b85d3b;box-shadow:0 0 0 3px rgba(184,93,59,.1)}
+.estu-action{border-radius:13px;background:#231a16;color:#fff;padding:11px 16px;font-size:12px;font-weight:800}
+.estu-action:hover{background:#b85d3b}
+.estu-ghost{border:1px solid rgba(35,26,22,.16);border-radius:13px;padding:10px 14px;font-size:12px;font-weight:800}
+.estu-fav{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);color:#8c4a3a;display:grid;place-items:center;box-shadow:0 4px 14px #0002}
+#cart-drawer{backdrop-filter:blur(5px)}
+@media(max-width:640px){header .h-20{height:68px}#product-grid{gap:18px}#product-grid>div{border-radius:22px!important}}
+</style>
+
+</head>
+<body class="bg-brand-cream text-brand-espresso font-sans antialiased selection:bg-brand-terracotta selection:text-white">
+
+    <!-- =====================================================================
+         1. NAVBAR / HEADER NAVIGASI
+    ====================================================================== -->
+    <header class="fixed w-full top-0 z-40 glass-nav border-b border-brand-espresso/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-brand-espresso text-brand-cream flex items-center justify-center font-serif font-bold text-xl group-hover:bg-brand-terracotta transition-colors">
+                        E
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl tracking-tight block leading-none">Estu Coffee</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-brand-roast/70 font-semibold">Magelang Roastery</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#origin" class="hover:text-brand-terracotta transition-colors">Origin & Ekosistem</a>
+                    <a href="#edukasi" class="hover:text-brand-terracotta transition-colors">Proses & Sangrai</a>
+                    <a href="#katalog" class="hover:text-brand-terracotta transition-colors">Etalase Biji Kopi</a>
+                    <a href="#seduh" class="hover:text-brand-terracotta transition-colors">Panduan Seduh</a>
+                    <a href="#faq" class="hover:text-brand-terracotta transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Action Buttons (Keranjang & Mobile Menu) -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-brand-sand hover:bg-brand-espresso hover:text-white transition-all duration-200 flex items-center gap-2 px-4 text-sm font-semibold">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="bg-brand-terracotta text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-brand-sand text-brand-espresso">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-b border-brand-espresso/10 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#origin" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium border-b border-brand-sand">Origin & Ekosistem</a>
+            <a href="#edukasi" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium border-b border-brand-sand">Proses & Sangrai</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium border-b border-brand-sand">Etalase Biji Kopi</a>
+            <a href="#seduh" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium border-b border-brand-sand">Panduan Seduh</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium">FAQ & Pemesanan B2B</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 1: HALAMAN UTAMA WEBSITE PENGUNJUNG (STOREFRONT)
+    ====================================================================== -->
+    <main id="storefront-view">
+
+    <!-- =====================================================================
+         2. HERO SECTION & PROLOG STORYTELLING
+    ====================================================================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Teks Hero -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-forest/10 text-brand-forest text-xs font-bold tracking-wider uppercase">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                        <span id="hero-badge-display">7°22'S 110°19'E • Lereng Andong, Telomoyo & Grabag</span>
+                    </div>
+                    
+                    <h1 id="hero-title-display" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-espresso leading-[1.15]">
+                        Jejak Kabut & Tanah Vulkanik Magelang dalam Setiap Cangkir.
+                    </h1>
+
+                    <p id="hero-subtitle-display" class="text-brand-roast/80 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Dari kebun agroforestri lereng Andong, Telomoyo, hingga dataran tinggi Grabag—kami menyangrai biji kopi pilihan petani Magelang secara segar dan terukur untuk menghadirkan karakter rasa autentik Nusantara.
+                    </p>
+                    
+                    <!-- Trust Indicators & Sertifikasi Halal -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-brand-espresso/10 max-w-2xl">
+                        <div>
+                            <p class="font-serif font-bold text-2xl text-brand-espresso">100%</p>
+                            <p class="text-xs text-brand-roast/70">Petik Merah Pilihan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-2xl text-brand-espresso">Fresh</p>
+                            <p class="text-xs text-brand-roast/70">Sangrai &lt; 7 Hari Kirim</p>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-2xl text-brand-espresso">3 Varietas</p>
+                            <p class="text-xs text-brand-roast/70">Arabika, Robusta, Liberika</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <!-- Logo Sertifikasi Halal Indonesia (BPJPH) SVG -->
+                            <div class="w-11 h-12 rounded-xl bg-white border border-purple-900/15 shadow-xs flex items-center justify-center shrink-0 p-1" title="Tersertifikasi Halal Indonesia">
+                                <svg class="w-full h-full" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Gunungan Kaligrafi Halal -->
+                                    <path d="M50 6L28 32V68H40V36L46 28V76H24C21.8 76 20 77.8 20 80V82C20 84.2 21.8 86 24 86H76C78.2 86 80 84.2 80 82V80C80 77.8 78.2 76 76 76H62V24L50 6Z" fill="#5D2A6E"/>
+                                    <path d="M50 16L68 38V68H56V42L50 34V76" stroke="#5D2A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M34 38C25 46 22 60 28 72H40" stroke="#5D2A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M66 38C75 46 78 60 72 72H60" stroke="#5D2A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- Teks HALAL INDONESIA -->
+                                    <text x="50" y="103" text-anchor="middle" fill="#5D2A6E" font-size="16" font-weight="800" font-family="sans-serif" letter-spacing="1.5">HALAL</text>
+                                    <text x="50" y="116" text-anchor="middle" fill="#5D2A6E" font-size="8.5" font-weight="700" font-family="sans-serif" letter-spacing="2.2">INDONESIA</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-serif font-bold text-sm text-[#5D2A6E] leading-tight">Halal Indonesia</p>
+                                <p class="text-[11px] text-brand-roast/70">Tersertifikasi Resmi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Hero -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] bg-brand-roast">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x1000/3D2B22/FAF7F2?text=Estu+Coffee+Magelang'"
+                             alt="Penyeduhan Kopi Spesialti Magelang" 
+                             class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-espresso/90 via-transparent to-transparent"></div>
+                        
+                        <!-- Floating Card Info -->
+                        <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-brand-cream/95 backdrop-blur-md shadow-lg">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-terracotta">Lot Unggulan Minggu Ini</span>
+                                    <h3 id="featured-title-display" class="font-serif font-bold text-lg text-brand-espresso">Sekar Andong — Natural</h3>
+                                    <p id="featured-desc-display" class="text-xs text-brand-roast/80 mt-1">1.350 mdpl • Notes: Nangka Matang, Gula Aren, Bunga Melati</p>
+                                </div>
+                                <span id="featured-status-display" class="px-2.5 py-1 rounded-lg bg-brand-forest text-white text-xs font-semibold shrink-0">
+                                    Ready
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. ORIGIN & EKOSISTEM LERENG MAGELANG
+    ====================================================================== -->
+    <section id="origin" class="py-20 bg-brand-sand/70 border-y border-brand-espresso/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-terracotta">Terroir & Keberlanjutan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-brand-espresso">Tiga Lanskap Mikroklimat Kabupaten Magelang</h2>
+                <p class="text-brand-roast/80 mt-4 text-sm sm:text-base leading-relaxed">
+                    Kabupaten Magelang memiliki keunikan geografis langka: dikelilingi pegunungan vulkanik muda dengan ketinggian bervariasi, memungkinkan tumbuhnya tiga spesies kopi utama dalam satu wilayah administratif dengan karakter rasa yang kontras.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Andong & Telomoyo -->
+                <div class="bg-brand-cream rounded-3xl p-8 shadow-sm border border-brand-espresso/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-forest/10 text-brand-forest flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                        <span class="text-xs font-bold text-brand-terracotta uppercase tracking-wider">1.200 – 1.550 MDPL</span>
+                        <h3 class="font-serif text-2xl font-bold mt-1 mb-3">Lereng Andong & Telomoyo</h3>
+                        <p class="text-sm text-brand-roast/80 leading-relaxed">
+                            Suhu malam yang dingin memperlambat pematangan buah ceri kopi (<em>slow maturation</em>), menghasilkan kepadatan biji tinggi dengan keasaman cerah (<em>bright acidity</em>), aroma floral, dan rasa buah tropis pada varietas <strong>Arabika Lini S & Kartika</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-brand-sand flex items-center justify-between text-xs font-semibold text-brand-forest">
+                        <span>Kec. Ngablak & Pakis</span>
+                        <span>Pohon Penaung: Lamtoro & Alpukat</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Grabag -->
+                <div class="bg-brand-cream rounded-3xl p-8 shadow-sm border border-brand-espresso/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-terracotta/10 text-brand-terracotta flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <span class="text-xs font-bold text-brand-terracotta uppercase tracking-wider">650 – 900 MDPL</span>
+                        <h3 class="font-serif text-2xl font-bold mt-1 mb-3">Dataran Tinggi Grabag</h3>
+                        <p class="text-sm text-brand-roast/80 leading-relaxed">
+                            Tanah lempung berpasir yang kaya mineral di Grabag menjadi rumah bagi pohon-pohon tua <strong>Kopi Liberika</strong>. Dikenal warga lokal sebagai "Kopi Nangka", varietas ini menawarkan aroma eksotis nangka matang, cokelat gelap, dan tekstur <em>body</em> yang tebal.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-brand-sand flex items-center justify-between text-xs font-semibold text-brand-terracotta">
+                        <span>Kec. Grabag</span>
+                        <span>Budidaya Agroforestri</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Lereng Menoreh & Tempuran -->
+                <div class="bg-brand-cream rounded-3xl p-8 shadow-sm border border-brand-espresso/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-roast flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span class="text-xs font-bold text-brand-terracotta uppercase tracking-wider">500 – 800 MDPL</span>
+                        <h3 class="font-serif text-2xl font-bold mt-1 mb-3">Perbukitan Tempuran & Salaman</h3>
+                        <p class="text-sm text-brand-roast/80 leading-relaxed">
+                            Melalui seleksi petik merah dan proses pascapanen bersih, <strong>Fine Robusta</strong> dari kaki bukit Magelang menjauhkan kesan pahit gosong. Rasanya didominasi kacang panggang, karamel, gula merah, dan <em>crema</em> tebal yang sempurna untuk kopi susu maupun espresso.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-brand-sand flex items-center justify-between text-xs font-semibold text-brand-roast">
+                        <span>Kec. Tempuran & Kajoran</span>
+                        <span>Zero-Waste Pulp Compost</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. EDUKASI PROSES PASCAPANEN & TINGKAT SANGRAI (INTERAKTIF)
+    ====================================================================== -->
+    <section id="edukasi" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-terracotta">Kamus Rasa Kopi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-brand-espresso">Bagaimana Proses & Sangrai Membentuk Rasa?</h2>
+                <p class="text-brand-roast/80 mt-3 text-sm sm:text-base">
+                    Sebelum memilih biji kopi di etalase, kenali bagaimana cara petani mengolah ceri kopi dan bagaimana <em>roaster</em> kami mematangkannya di mesin sangrai.
+                </p>
+            </div>
+
+            <!-- Bagian A: Proses Pascapanen -->
+            <div class="mb-16">
+                <h3 class="font-serif text-xl font-bold mb-6 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-brand-espresso text-white text-xs flex items-center justify-center">1</span>
+                    <span>Tahapan Pengolahan Pascapanen (Post-Harvest Process)</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Full Wash -->
+                    <div class="p-6 rounded-3xl bg-white border border-brand-espresso/10 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">Full Wash (Giling Basah/Cuci)</span>
+                            <i class="fa-solid fa-droplet text-sky-700"></i>
+                        </div>
+                        <p class="text-sm text-brand-roast/80 leading-relaxed mb-4">
+                            Kulit luar dan lapisan lendir (<em>mucilage</em>) ceri kopi dikupas lalu difermentasi dalam bak air bersih sebelum dijemur. Menghilangkan pengaruh daging buah sehingga karakter asli varietas dan tanah (<em>terroir</em>) tampil murni.
+                        </p>
+                        <div class="bg-brand-cream p-3.5 rounded-2xl text-xs space-y-1.5">
+                            <p><strong>Karakter Rasa:</strong> Bersih (<em>clean</em>), cerah, segar seperti jeruk/teh.</p>
+                            <p><strong>Cocok Untuk:</strong> Penyuka kopi hitam tanpa gula, V60, Kalita Wave.</p>
+                        </div>
+                    </div>
+
+                    <!-- Honey Process -->
+                    <div class="p-6 rounded-3xl bg-white border border-brand-espresso/10 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Honey Process (Madu)</span>
+                            <i class="fa-solid fa-sun text-amber-600"></i>
+                        </div>
+                        <p class="text-sm text-brand-roast/80 leading-relaxed mb-4">
+                            Kulit luar dikupas, namun sebagian atau seluruh lapisan lendir manis dibiarkan menempel saat biji dijemur di atas para-para. Lendir ini terkaramelisasi oleh sinar matahari dan meresap ke dalam biji.
+                        </p>
+                        <div class="bg-brand-cream p-3.5 rounded-2xl text-xs space-y-1.5">
+                            <p><strong>Karakter Rasa:</strong> Seimbang antara manis madu/gula tebu dan keasaman lembut.</p>
+                            <p><strong>Cocok Untuk:</strong> Seduh manual (pour-over), AeroPress, Japanese Iced Coffee.</p>
+                        </div>
+                    </div>
+
+                    <!-- Natural Process -->
+                    <div class="p-6 rounded-3xl bg-white border border-brand-espresso/10 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold">Natural (Kering Utuh)</span>
+                            <i class="fa-solid fa-fire-flame-curved text-rose-700"></i>
+                        </div>
+                        <p class="text-sm text-brand-roast/80 leading-relaxed mb-4">
+                            Buah ceri merah utuh langsung dijemur secara perlahan selama 2–3 minggu sambil dibolak-balik berkala. Gula alami dari kulit dan daging buah terfermentasi secara alami ke dalam biji kopi.
+                        </p>
+                        <div class="bg-brand-cream p-3.5 rounded-2xl text-xs space-y-1.5">
+                            <p><strong>Karakter Rasa:</strong> Aroma buah matang yang intens (nangka, beri), manis tebal.</p>
+                            <p><strong>Cocok Untuk:</strong> V60, Tubruk spesialti, maupun Espresso single origin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian B: Tingkat Sangrai (Roast Level) dengan Interactive Selector -->
+            <div class="bg-brand-espresso text-brand-cream rounded-3xl p-6 sm:p-10 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-6 mb-8">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-brand-terracotta text-white text-xs flex items-center justify-center">2</span>
+                            <span>Tingkat Penyangraian (Roast Level)</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-cream/70 mt-1">Klik tingkat sangrai di bawah untuk melihat profil rasa dan rekomendasi alat seduhnya.</p>
+                    </div>
+                    
+                    <!-- Tombol Switch Roast Level -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectRoast('light')" id="btn-roast-light" class="roast-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-brand-terracotta text-white">
+                            Light Roast
+                        </button>
+                        <button onclick="selectRoast('medium')" id="btn-roast-medium" class="roast-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-white/10 hover:bg-white/20 text-brand-cream">
+                            Medium Roast
+                        </button>
+                        <button onclick="selectRoast('dark')" id="btn-roast-dark" class="roast-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-white/10 hover:bg-white/20 text-brand-cream">
+                            Medium-Dark / Dark
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Konten Dinamis Roast Level -->
+                <div id="roast-display" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Diisi otomatis via JavaScript saat load -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ETALASE PRODUK (INTERACTIVE CATALOG & CONFIGURATOR)
+    ====================================================================== -->
+    <section id="katalog" class="py-20 bg-brand-sand/50 border-t border-brand-espresso/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-terracotta">Freshly Roasted Beans</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-brand-espresso">Etalase Biji Kopi Magelang</h2>
+                    <p class="text-brand-roast/80 mt-2 text-sm sm:text-base max-w-xl">
+                        Pilih jenis biji, tentukan ukuran kemasan serta profil gilingan sesuai alat seduh Anda di rumah.
+                    </p>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button onclick="filterProducts('all')" class="filter-btn tab-active px-4 py-2 rounded-full text-xs font-bold border border-brand-espresso/20 transition-all">
+                        Semua Kopi
+                    </button>
+                    <button onclick="filterProducts('Arabika')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-brand-espresso/20 bg-white hover:bg-brand-espresso/5 transition-all">
+                        Arabika Andong-Telomoyo
+                    </button>
+                    <button onclick="filterProducts('Liberika')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-brand-espresso/20 bg-white hover:bg-brand-espresso/5 transition-all">
+                        Liberika Grabag
+                    </button>
+                    <button onclick="filterProducts('Robusta & Blend')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-brand-espresso/20 bg-white hover:bg-brand-espresso/5 transition-all">
+                        Robusta & House Blend
+                    </button>
+                </div>
+            </div>
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-[1fr_210px] gap-3 mb-6">
+                    <label class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-roast/45"></i>
+                        <input id="estu-search" type="search" class="w-full pl-11" placeholder="Cari nama kopi, origin, proses, atau tasting notes..." oninput="estuApplyCatalogFilters()">
+                    </label>
+                    <select id="estu-sort" onchange="estuApplyCatalogFilters()" aria-label="Urutkan produk">
+                        <option value="featured">Urutan rekomendasi</option>
+                        <option value="price-asc">Harga terendah</option>
+                        <option value="price-desc">Harga tertinggi</option>
+                        <option value="name">Nama A–Z</option>
+                    </select>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <p id="estu-result-count" class="text-xs text-brand-roast/65">Menampilkan semua kopi</p>
+                    <button type="button" class="estu-ghost" onclick="estuShowWishlist()"><i class="fa-regular fa-heart mr-2"></i>Favorit <span id="estu-fav-count">0</span></button>
+                </div>
+
+            <!-- Grid Produk (Dirender via JS) -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card produk akan muncul di sini -->
+            </div>
+        </div>
+    </section>
+
+
+    <section id="estu-tools" class="py-20 bg-brand-cream border-y border-brand-espresso/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-[.2em] text-brand-terracotta">Coffee companion</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Temukan Kopi & Racikan Favorit</h2>
+                <p class="text-sm text-brand-roast/75 mt-3">Pilih preferensi rasa, hitung kebutuhan seduh, dan kenali lot kopi sebelum memesan.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-6">
+                <div class="estu-feature-card p-6 sm:p-8">
+                    <div class="estu-pill mb-4"><i class="fa-solid fa-wand-magic-sparkles"></i> Coffee Flavor Finder</div>
+                    <h3 class="font-serif text-2xl font-bold mb-2">Kopi seperti apa yang Anda suka?</h3>
+                    <p class="text-xs text-brand-roast/70 mb-5">Pilih karakter rasa yang paling menarik.</p>
+                    <div class="grid grid-cols-2 gap-3" id="estu-flavor-options">
+                        <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-brand-sand text-xs font-semibold"><input type="radio" name="estu-flavor" value="fruity" checked> Fruity & floral</label>
+                        <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-brand-sand text-xs font-semibold"><input type="radio" name="estu-flavor" value="sweet"> Manis & seimbang</label>
+                        <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-brand-sand text-xs font-semibold"><input type="radio" name="estu-flavor" value="bold"> Bold & cokelat</label>
+                        <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-brand-sand text-xs font-semibold"><input type="radio" name="estu-flavor" value="unique"> Unik & eksotik</label>
+                    </div>
+                    <button class="estu-action mt-5 w-full" onclick="estuFindCoffee()">Temukan rekomendasi kopi <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                    <div id="estu-flavor-result" class="hidden mt-4 p-4 rounded-2xl bg-brand-forest/8 border border-brand-forest/15 text-sm"></div>
+                </div>
+                <div class="estu-feature-card p-6 sm:p-8">
+                    <div class="estu-pill mb-4"><i class="fa-solid fa-scale-balanced"></i> Brew calculator</div>
+                    <h3 class="font-serif text-2xl font-bold mb-2">Kalkulator Seduh</h3>
+                    <p class="text-xs text-brand-roast/70 mb-5">Atur dosis kopi dan rasio air sesuai selera.</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="text-xs font-bold">Dosis kopi (gram)<input id="estu-dose" class="estu-input mt-2" type="number" min="1" max="100" value="15" oninput="estuCalcBrew()"></label>
+                        <label class="text-xs font-bold">Rasio air<input id="estu-ratio" class="estu-input mt-2" type="number" min="10" max="20" value="15" oninput="estuCalcBrew()"></label>
+                    </div>
+                    <div class="mt-4 p-4 rounded-2xl bg-brand-espresso text-white flex items-center justify-between">
+                        <div><span class="text-[10px] uppercase tracking-wider text-white/60">Kebutuhan air</span><p id="estu-water-result" class="font-serif text-3xl font-bold">225 ml</p></div>
+                        <i class="fa-solid fa-droplet text-3xl text-brand-gold"></i>
+                    </div>
+                    <p class="text-[11px] text-brand-roast/65 mt-3">Panduan awal: V60 1:15–1:16, tubruk 1:15. Sesuaikan dengan biji dan preferensi Anda.</p>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4 mt-6">
+                <div class="p-5 rounded-2xl bg-white border border-brand-sand"><i class="fa-solid fa-mountain-sun text-brand-terracotta text-xl"></i><h4 class="font-bold mt-3">Jejak Origin</h4><p class="text-xs text-brand-roast/70 mt-1">Andong, Telomoyo, Sumbing, Grabag, dan Tempuran. Lihat asal, proses, dan karakter setiap lot pada kartu produk.</p></div>
+                <div class="p-5 rounded-2xl bg-white border border-brand-sand"><i class="fa-solid fa-fire-burner text-brand-terracotta text-xl"></i><h4 class="font-bold mt-3">Profil Sangrai</h4><p class="text-xs text-brand-roast/70 mt-1">Informasi tingkat sangrai ditampilkan pada setiap lot untuk membantu memilih metode seduh yang sesuai.</p></div>
+                <div class="p-5 rounded-2xl bg-white border border-brand-sand"><i class="fa-solid fa-box-open text-brand-terracotta text-xl"></i><h4 class="font-bold mt-3">Paket Coba</h4><p class="text-xs text-brand-roast/70 mt-1">Mulai dari kemasan 200 gram untuk mencoba beberapa karakter kopi sebelum memilih stok favorit.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. PANDUAN SINGKAT CARA SEDUH (BREWING GUIDE)
+    ====================================================================== -->
+    <section id="seduh" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-terracotta">Home Barista Corner</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-brand-espresso">Panduan Seduh Praktis di Rumah</h2>
+                <p class="text-brand-roast/80 mt-3 text-sm sm:text-base">
+                    Tidak perlu mesin mahal untuk menikmati karakter terbaik biji kopi lereng Magelang. Ikuti rasio dasar dari tim roaster kami.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Metode 1: V60 Pour Over -->
+                <div class="bg-white rounded-3xl p-7 border border-brand-espresso/10 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-forest bg-brand-forest/10 px-3 py-1 rounded-full">Rekomendasi Arabika</span>
+                        <span class="font-serif font-bold text-lg text-brand-roast">01</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">V60 / Pour Over</h3>
+                    <p class="text-xs text-brand-roast/70 mb-5">Menonjolkan aroma bunga, buah, dan kejernihan rasa.</p>
+                    
+                    <ul class="space-y-3 text-xs border-t border-brand-sand pt-4">
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Dosis & Air:</span> <strong>15 gr kopi : 225 ml air (1:15)</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Ukuran Giling:</span> <strong>Medium (Gula Pasir)</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Suhu Air:</span> <strong>90°C – 93°C</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Total Waktu:</span> <strong>02:15 – 02:45 menit</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Metode 2: Tubruk Spesialti -->
+                <div class="bg-white rounded-3xl p-7 border border-brand-espresso/10 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-terracotta bg-brand-terracotta/10 px-3 py-1 rounded-full">Klasik & Autentik</span>
+                        <span class="font-serif font-bold text-lg text-brand-roast">02</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Kopi Tubruk Presisi</h3>
+                    <p class="text-xs text-brand-roast/70 mb-5">Sempurna untuk Liberika Grabag & Robusta Tempuran.</p>
+                    
+                    <ul class="space-y-3 text-xs border-t border-brand-sand pt-4">
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Dosis & Air:</span> <strong>12 gr kopi : 180 ml air (1:15)</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Ukuran Giling:</span> <strong>Medium-Coarse (Garam Dapur)</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Suhu Air:</span> <strong>92°C – 95°C</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Tips:</span> <strong>Diamkan 4 menit lalu aduk pelan</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Metode 3: Mokapot / Es Kopi Susu -->
+                <div class="bg-white rounded-3xl p-7 border border-brand-espresso/10 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-roast bg-brand-gold/30 px-3 py-1 rounded-full">Kopi Susu Rumahan</span>
+                        <span class="font-serif font-bold text-lg text-brand-roast">03</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Mokapot / Espresso</h3>
+                    <p class="text-xs text-brand-roast/70 mb-5">Ekstraksi pekat ber-crema untuk campuran susu & gula aren.</p>
+                    
+                    <ul class="space-y-3 text-xs border-t border-brand-sand pt-4">
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Rasio Hasil:</span> <strong>18 gr kopi &rarr; 40–50 ml ekstrak</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Ukuran Giling:</span> <strong>Fine / Halus (Garam Halus)</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Suhu Air:</span> <strong>Isi chamber bawah dengan air hangat</strong></li>
+                        <li class="flex justify-between"><span class="text-brand-roast/70">Saran Sajian:</span> <strong>+ 110 ml susu UHT & 15 gr gula aren</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. TESTIMONI PELANGGAN & B2B CTA
+    ====================================================================== -->
+    <section class="py-16 bg-brand-forest text-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Testimoni -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Kata Penikmat & Mitra</span>
+                    <h2 class="font-serif text-3xl font-bold">Dipercaya Home Brewers & Kedai Kopi Lokal</h2>
+                    
+                    <div id="testimonials-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <!-- Dirender dinamis lewat JS -->
+                    </div>
+                </div>
+
+                <!-- B2B / Wholesale Box -->
+                <div class="lg:col-span-5 bg-brand-cream text-brand-espresso p-8 rounded-3xl shadow-xl">
+                    <span class="px-3 py-1 rounded-full bg-brand-terracotta/15 text-brand-terracotta text-xs font-bold">Kemitraan Kedai & Kafe (B2B)</span>
+                    <h3 class="font-serif text-2xl font-bold mt-3 mb-2">Butuh Suplai Biji Kopi Rutin untuk Kedai Anda?</h3>
+                    <p class="text-sm text-brand-roast/80 leading-relaxed mb-6">
+                        Kami menyediakan harga khusus grosir (kemasan 1 kg & 5 kg), layanan <em>custom roast profile</em>, serta pengiriman sampel gratis untuk pemilik kedai kopi, hotel, dan restoran.
+                    </p>
+                    <button onclick="openB2BWhatsApp()" 
+                       class="w-full py-3.5 px-5 rounded-2xl bg-brand-espresso text-white font-semibold text-sm hover:bg-brand-terracotta transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Konsultasi Suplai B2B via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. FAQ (PERTANYAAN UMUM)
+    ====================================================================== -->
+    <section id="faq" class="py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-terracotta">Informasi Pemesanan</span>
+                <h2 class="font-serif text-3xl font-bold mt-2 text-brand-espresso">Pertanyaan yang Sering Diajukan</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- Dirender dinamis lewat JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. FOOTER
+    ====================================================================== -->
+    <footer class="bg-brand-espresso text-brand-cream/80 pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-serif font-bold text-lg">E</div>
+                        <span id="footer-brand-display" class="font-serif font-bold text-xl text-white">Estu Coffee</span>
+                    </div>
+                    <p id="footer-desc-display" class="text-sm text-brand-cream/70 max-w-md leading-relaxed">
+                        Menghubungkan dedikasi petani kopi lereng gunung Kabupaten Magelang dengan cangkir para penikmat kopi Nusantara melalui penyangraian yang jujur, higienis, dan terukur.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <div class="flex gap-3">
+                            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-terracotta flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-terracotta flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="#" aria-label="Tokopedia" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-terracotta flex items-center justify-center text-white transition-colors"><i class="fa-solid fa-store"></i></a>
+                        </div>
+
+                        <!-- Badge Sertifikasi Halal Indonesia di Footer -->
+                        <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-xl bg-white border border-white/20 shadow-sm">
+                            <svg class="w-8 h-10 shrink-0" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 6L28 32V68H40V36L46 28V76H24C21.8 76 20 77.8 20 80V82C20 84.2 21.8 86 24 86H76C78.2 86 80 84.2 80 82V80C80 77.8 78.2 76 76 76H62V24L50 6Z" fill="#5D2A6E"/>
+                                <path d="M50 16L68 38V68H56V42L50 34V76" stroke="#5D2A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M34 38C25 46 22 60 28 72H40" stroke="#5D2A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M66 38C75 46 78 60 72 72H60" stroke="#5D2A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="50" y="103" text-anchor="middle" fill="#5D2A6E" font-size="16" font-weight="800" font-family="sans-serif" letter-spacing="1.5">HALAL</text>
+                                <text x="50" y="116" text-anchor="middle" fill="#5D2A6E" font-size="8.5" font-weight="700" font-family="sans-serif" letter-spacing="2.2">INDONESIA</text>
+                            </svg>
+                            <div class="text-left">
+                                <span class="text-[11px] font-bold tracking-wider uppercase text-[#5D2A6E] block leading-none">Halal Indonesia</span>
+                                <span class="text-[10px] text-brand-roast/80 block mt-0.5">Produk Tersertifikasi Halal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Roastery & Workshop</h4>
+                    <p class="text-sm text-brand-cream/70 leading-relaxed">
+                        <a id="footer-address-link" href="https://www.google.com/maps/search/?api=1&query=Jogahan%2C%20Citrosono%2C%20Grabag%2C%20Magelang" target="_blank" rel="noopener" title="Buka di Google Maps" class="hover:text-brand-gold hover:underline"><span id="footer-address-display">Jogahan, Citrosono, Kec. Grabag,<br>Kabupaten Magelang, Jawa Tengah</span></a><br><br>
+                        <strong>Jam Operasional:</strong><br>
+                        <span id="footer-hours-display">Senin – Sabtu: 09.00 – 17.00 WIB</span>
+                    </p>
+                    <div id="footer-map-section" class="mt-5 space-y-2">
+                        <div class="flex items-center justify-between gap-3"><strong id="footer-map-title" class="text-sm text-white">Temukan Roastery Kami</strong><a id="footer-map-link" href="https://www.google.com/maps/search/?api=1&query=Jogahan%2C%20Citrosono%2C%20Grabag%2C%20Magelang" target="_blank" rel="noopener" class="text-xs text-brand-gold hover:underline">Buka Google Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div>
+                        <iframe id="footer-map-frame" title="Peta lokasi Estu Coffee" class="w-full h-48 rounded-2xl border border-white/15" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jogahan%2C%20Citrosono%2C%20Grabag%2C%20Magelang&output=embed"></iframe>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kanal Resmi</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#katalog" class="hover:text-brand-gold transition-colors">Katalog Biji Kopi</a></li>
+                        <li><a href="#edukasi" class="hover:text-brand-gold transition-colors">Edukasi Pascapanen</a></li>
+                        <li><a id="footer-tokped-link" href="https://tokopedia.com" target="_blank" class="hover:text-brand-gold transition-colors">Official Store Tokopedia <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
+                        <li><a id="footer-shopee-link" href="https://shopee.co.id" target="_blank" class="hover:text-brand-gold transition-colors">Official Store Shopee <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-brand-cream/50 gap-4">
+                <p>&copy; 2026 <span class="footer-brand-copy">Estu Coffee</span> Magelang. Seluruh hak cipta dilindungi.</p>
+                <span>Diseduh dengan bangga dari kaki Gunung Andong & Telomoyo.</span>
+            </div>
+        </div>
+    </footer>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: HALAMAN LOGIN AKUN PENGELOLA (TERPISAH DARI WEBSITE)
+    ====================================================================== -->
+    <section id="admin-login-view" class="hidden min-h-screen bg-brand-espresso text-brand-cream flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-brand-cream text-brand-espresso rounded-3xl p-8 sm:p-10 shadow-2xl border border-white/10 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-2xl bg-brand-espresso text-brand-gold mx-auto flex items-center justify-center text-2xl shadow-md">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-terracotta block pt-2">Portal Internal</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold">Akun Pengelola Estu Coffee</h2>
+                <p class="text-xs text-brand-roast/75">Masuk untuk mengatur produk biji kopi, harga, promo unggulan, testimoni, dan informasi toko.</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-brand-roast mb-1.5">Username / Email Admin</label>
+                    <input type="text" id="admin-username" value="admin@estucoffee.id" required class="w-full px-4 py-3 rounded-xl bg-white border border-brand-espresso/20 text-sm focus:outline-none focus:border-brand-terracotta">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-brand-roast mb-1.5">Kata Sandi</label>
+                    <input type="password" id="admin-password" value="estu2026" required class="w-full px-4 py-3 rounded-xl bg-white border border-brand-espresso/20 text-sm focus:outline-none focus:border-brand-terracotta">
+                    <p class="text-[11px] text-brand-roast/60 mt-1.5">Akun demo lokal untuk pratinjau. Ganti autentikasi dengan layanan server sebelum website dipublikasikan.</p>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-espresso hover:bg-brand-terracotta text-white font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2">
+                    <span>Masuk ke Dashboard Admin</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="pt-4 border-t border-brand-sand text-center">
+                <button onclick="switchView('storefront')" class="text-xs font-semibold text-brand-roast hover:text-brand-terracotta inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Kembali ke Tampilan Website Utama</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: DASHBOARD ADMIN (CMS TERPISAH UNTUK MENGATUR ISI WEBSITE)
+    ====================================================================== -->
+    <section id="admin-dashboard-view" class="hidden min-h-screen bg-brand-sand/60">
+        <!-- Top Bar Admin -->
+        <div class="bg-brand-espresso text-brand-cream sticky top-0 z-40 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-terracotta text-white flex items-center justify-center font-serif font-bold">E</div>
+                    <div>
+                        <span class="font-serif font-bold text-base sm:text-lg block leading-none">Estu Coffee CMS</span>
+                        <span class="text-[10px] text-brand-gold uppercase tracking-wider">Panel Manajemen Konten Website</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="switchView('storefront')" class="px-3.5 py-2 rounded-xl bg-brand-forest hover:bg-brand-forest/80 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Lihat Website</span>
+                    </button>
+                    <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-rose-600 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Dashboard Admin -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Sidebar Navigasi Tab Admin -->
+                <aside class="lg:col-span-3 space-y-2">
+                    <div class="bg-white rounded-2xl p-4 border border-brand-espresso/10 shadow-sm mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-sand flex items-center justify-center text-brand-espresso font-bold">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-brand-espresso" id="admin-active-user">admin@estucoffee.id</p>
+                                <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-brand-forest">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sesi Aktif
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav class="space-y-1.5">
+                        <button onclick="switchAdminTab('general')" id="admin-tab-btn-general" class="admin-nav-btn w-full text-left px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-3 bg-brand-espresso text-white">
+                            <i class="fa-solid fa-sliders w-4"></i>
+                            <span>Identitas, Hero & Kontak</span>
+                        </button>
+                        <button onclick="switchAdminTab('products')" id="admin-tab-btn-products" class="admin-nav-btn w-full text-left px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-3 bg-white text-brand-espresso hover:bg-brand-sand">
+                            <i class="fa-solid fa-mug-hot w-4"></i>
+                            <span>Etalase Biji Kopi (<span id="admin-prod-count">6</span>)</span>
+                        </button>
+                        <button onclick="switchAdminTab('testimonials')" id="admin-tab-btn-testimonials" class="admin-nav-btn w-full text-left px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-3 bg-white text-brand-espresso hover:bg-brand-sand">
+                            <i class="fa-solid fa-comments w-4"></i>
+                            <span>Testimoni Pelanggan (<span id="admin-testi-count">2</span>)</span>
+                        </button>
+                        <button onclick="switchAdminTab('faq')" id="admin-tab-btn-faq" class="admin-nav-btn w-full text-left px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-3 bg-white text-brand-espresso hover:bg-brand-sand">
+                            <i class="fa-solid fa-circle-question w-4"></i>
+                            <span>Daftar FAQ (<span id="admin-faq-count">4</span>)</span>
+                        </button>
+                    </nav>
+
+                    <div class="pt-4">
+                        <button onclick="resetAllWebsiteData()" class="w-full px-4 py-2.5 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset ke Pengaturan Awal</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Area Utama Editor Konten -->
+                <div class="lg:col-span-9">
+                    
+                    <!-- TAB 1: PENGATURAN UMUM & HERO -->
+                    <div id="admin-panel-general" class="admin-panel bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm space-y-6">
+                        <div class="border-b border-brand-sand pb-4">
+                            <h3 class="font-serif text-2xl font-bold text-brand-espresso">Pengaturan Hero, Lot Unggulan & Kontak</h3>
+                            <p class="text-xs text-brand-roast/70 mt-1">Perubahan di sini akan langsung mengubah tampilan halaman depan dan tujuan pesanan WhatsApp.</p>
+                        </div>
+
+                        <form onsubmit="saveGeneralSettings(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Nama Brand Kopi</label>
+                                    <input type="text" id="cfg-brand-name" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Nomor WhatsApp Admin (Format: 628...)</label>
+                                    <input type="text" id="cfg-whatsapp" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-brand-roast mb-1">Badge Lokasi Atas (Hero)</label>
+                                <input type="text" id="cfg-hero-badge" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-brand-roast mb-1">Judul Utama (Headline Hero)</label>
+                                <input type="text" id="cfg-hero-title" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-brand-roast mb-1">Subjudul / Prolog Cerita Hero</label>
+                                <textarea id="cfg-hero-subtitle" rows="2" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm"></textarea>
+                            </div>
+
+                            <!-- Lot Unggulan Minggu Ini -->
+                            <div class="p-5 rounded-2xl bg-brand-sand/50 border border-brand-espresso/10 space-y-4">
+                                <h4 class="font-serif font-bold text-base text-brand-espresso">Kartu Lot Unggulan di Foto Hero</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Nama Lot Kopi Unggulan</label>
+                                        <input type="text" id="cfg-featured-title" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Status Stok</label>
+                                        <input type="text" id="cfg-featured-status" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-brand-espresso/15 text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Keterangan MDPL & Tasting Notes</label>
+                                    <input type="text" id="cfg-featured-desc" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-brand-espresso/15 text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Alamat & Jam Operasional -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Alamat Roastery (Footer)</label>
+                                    <textarea id="cfg-address" rows="2" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm"></textarea>
+                                    <label for="cfg-map-url" class="block text-xs font-bold text-brand-roast mt-3 mb-1">Link Google Maps (klik alamat)</label>
+                                    <input id="cfg-map-url" type="url" pattern="https?://.+" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm" placeholder="https://maps.app.goo.gl/...">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Jam Operasional</label>
+                                    <textarea id="cfg-hours" rows="2" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm"></textarea>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl border border-brand-sand bg-brand-cream/70 p-4 space-y-3">
+                                <div><h4 class="font-serif font-bold text-lg text-brand-espresso">Titik Lokasi Google Maps</h4><p class="text-xs text-brand-roast/70">Atur nama lokasi dan alamat atau koordinat. Peta dan tautan Google Maps di website akan mengikuti data ini.</p></div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div><label class="block text-xs font-bold text-brand-roast mb-1">Judul lokasi di website</label><input id="cfg-map-title" type="text" class="w-full px-4 py-2.5 rounded-xl bg-white border border-brand-espresso/15 text-sm" placeholder="Temukan Roastery Kami"></div>
+                                    <div><label class="block text-xs font-bold text-brand-roast mb-1">Alamat / titik koordinat Maps</label><input id="cfg-map-query" type="text" class="w-full px-4 py-2.5 rounded-xl bg-white border border-brand-espresso/15 text-sm" placeholder="Alamat lengkap atau -7.12345, 110.12345"></div>
+                                </div>
+                                <p class="text-[11px] text-brand-roast/60">Tips: masukkan koordinat GPS agar pin lokasi lebih akurat. Contoh: -7.12345, 110.12345.</p>
+                            </div>
+
+                            <div class="pt-2 flex justify-end">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-brand-espresso hover:bg-brand-terracotta text-white font-bold text-sm transition-colors shadow-md flex items-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    <span>Simpan Pengaturan Website</span>
+                                </button>
+                            </div>
+                        </form>
+                        <section class="mt-8 p-5 sm:p-7 rounded-3xl border border-brand-sand bg-brand-cream/70 space-y-5" id="estu-media-library">
+                            <div><span class="estu-pill"><i class="fa-solid fa-images"></i> Media library</span>
+                                <h3 class="font-serif text-2xl font-bold mt-3">Kelola Foto, Logo & Banner</h3>
+                                <p class="text-xs text-brand-roast/70 mt-1">Upload gambar, lihat pratinjau, ganti, lalu unduh kembali aset atau backup media.</p></div>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white rounded-2xl p-4 border border-brand-sand space-y-3">
+                                    <strong class="text-sm">Logo website</strong>
+                                    <div class="h-24 rounded-xl bg-brand-cream flex items-center justify-center overflow-hidden"><img id="estu-logo-preview" class="max-h-20 max-w-full object-contain hidden" alt="Preview logo"><span id="estu-logo-empty" class="text-xs text-brand-roast/45">Belum ada logo khusus</span></div>
+                                    <label class="estu-ghost block text-center cursor-pointer"><i class="fa-solid fa-upload mr-2"></i>Upload / ganti logo<input id="estu-logo-file" type="file" accept="image/*" class="hidden" onchange="estuUploadBrandAsset('logo',this)"></label>
+                                    <button type="button" class="estu-ghost w-full" onclick="estuDownloadAsset('logo')"><i class="fa-solid fa-download mr-2"></i>Unduh logo</button>
+                                </div>
+                                <div class="bg-white rounded-2xl p-4 border border-brand-sand space-y-3">
+                                    <strong class="text-sm">Banner utama</strong>
+                                    <div class="h-24 rounded-xl bg-brand-cream flex items-center justify-center overflow-hidden"><img id="estu-banner-preview" class="w-full h-full object-cover hidden" alt="Preview banner"><span id="estu-banner-empty" class="text-xs text-brand-roast/45">Belum ada banner khusus</span></div>
+                                    <label class="estu-ghost block text-center cursor-pointer"><i class="fa-solid fa-upload mr-2"></i>Upload / ganti banner<input id="estu-banner-file" type="file" accept="image/*" class="hidden" onchange="estuUploadBrandAsset('banner',this)"></label>
+                                    <button type="button" class="estu-ghost w-full" onclick="estuDownloadAsset('banner')"><i class="fa-solid fa-download mr-2"></i>Unduh banner</button>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="estu-action" onclick="estuDownloadMediaBackup()"><i class="fa-solid fa-file-export mr-2"></i>Unduh backup semua media</button>
+                                <label class="estu-ghost cursor-pointer"><i class="fa-solid fa-file-import mr-2"></i>Upload / pulihkan backup<input type="file" accept=".json,application/json" class="hidden" onchange="estuImportMediaBackup(this)"></label>
+                            </div>
+                            <p class="text-[11px] text-brand-roast/60">Aset mengikuti penyimpanan existing di memori halaman. Unduh backup JSON agar gambar dapat dipindahkan atau dipulihkan setelah halaman dimuat ulang.</p>
+                            <p id="estu-media-status" class="text-xs font-semibold text-brand-forest" aria-live="polite"></p>
+                        </section>
+                    </div>
+
+                    <!-- TAB 2: KELOLA ETALASE PRODUK -->
+                    <div id="admin-panel-products" class="admin-panel hidden space-y-6">
+                        <!-- Form Tambah / Edit Produk -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-brand-sand pb-4 mb-5">
+                                <div>
+                                    <h3 id="prod-form-heading" class="font-serif text-xl font-bold text-brand-espresso">Tambah Produk Biji Kopi Baru</h3>
+                                    <p class="text-xs text-brand-roast/70">Produk yang ditambahkan akan langsung muncul di etalase pengunjung.</p>
+                                </div>
+                                <button type="button" id="btn-cancel-edit-prod" onclick="resetProductForm()" class="hidden px-3 py-1.5 rounded-lg bg-brand-sand text-xs font-bold text-brand-espresso">
+                                    Batal Edit
+                                </button>
+                            </div>
+
+                            <form onsubmit="saveProductForm(event)" class="space-y-4">
+                                <input type="hidden" id="edit-prod-id">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Nama Produk Kopi</label>
+                                        <input type="text" id="prod-name" placeholder="Contoh: Merbabu Honey — Lot 04" required class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Kategori</label>
+                                        <select id="prod-category" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                            <option value="Arabika">Arabika</option>
+                                            <option value="Liberika">Liberika</option>
+                                            <option value="Robusta & Blend">Robusta & Blend</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Asal / Ketinggian</label>
+                                        <input type="text" id="prod-origin" placeholder="Grabag (800 mdpl)" required class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Proses Pascapanen</label>
+                                        <input type="text" id="prod-process" placeholder="Full Wash / Natural / Honey" required class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Tingkat Sangrai</label>
+                                        <input type="text" id="prod-roast" placeholder="Medium" required class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Tasting Notes (Karakter Rasa)</label>
+                                        <input type="text" id="prod-notes" placeholder="Gula Aren, Jeruk, Cokelat" required class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">URL Gambar Produk (Opsional)</label>
+                                        <input type="url" id="prod-image" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                        <div class="mt-2 flex flex-wrap items-center gap-3">
+                                            <label class="estu-ghost cursor-pointer"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Upload foto produk
+                                                <input id="prod-image-file" type="file" accept="image/*" class="hidden" onchange="estuHandleProductImage(this)">
+                                            </label>
+                                            <img id="prod-image-preview" class="hidden w-16 h-16 rounded-xl object-cover border border-brand-sand" alt="Preview foto produk">
+                                            <span class="text-[10px] text-brand-roast/60">JPG, PNG, WEBP · maks. 5 MB</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Deskripsi Singkat Produk</label>
+                                    <textarea id="prod-desc" rows="2" placeholder="Ceritakan keunikan biji kopi ini..." required class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm"></textarea>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-3 bg-brand-sand/50 p-4 rounded-2xl">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-brand-roast mb-1">Harga 200g (Rp)</label>
+                                        <input type="number" id="prod-price-200" placeholder="85000" required class="w-full px-3 py-2 rounded-xl bg-white border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-brand-roast mb-1">Harga 500g (Rp)</label>
+                                        <input type="number" id="prod-price-500" placeholder="195000" required class="w-full px-3 py-2 rounded-xl bg-white border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-brand-roast mb-1">Harga 1kg (Rp)</label>
+                                        <input type="number" id="prod-price-1000" placeholder="360000" required class="w-full px-3 py-2 rounded-xl bg-white border border-brand-espresso/15 text-sm">
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end">
+                                    <button type="submit" class="px-6 py-3 rounded-xl bg-brand-forest hover:bg-brand-espresso text-white font-bold text-sm transition-colors flex items-center gap-2">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span id="prod-submit-label">Simpan ke Etalase</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Daftar Produk Aktif -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-brand-espresso mb-4">Daftar Produk Tampil di Website</h3>
+                            <div id="admin-product-list" class="space-y-3">
+                                <!-- Dirender via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: KELOLA TESTIMONI -->
+
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm mt-6">
+                            <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                                <div><span class="text-xs font-bold uppercase tracking-wider text-brand-terracotta">Operasional toko</span><h3 class="font-serif text-xl font-bold mt-1">Ringkasan Stok & Pesanan Sesi Ini</h3><p class="text-xs text-brand-roast/65 mt-1">Data operasional berjalan di memori halaman ini, mengikuti penyimpanan existing.</p></div>
+                                <button class="estu-ghost" onclick="estuExportOrders()"><i class="fa-solid fa-download mr-2"></i>Ekspor pesanan CSV</button>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+                                <div class="p-4 rounded-2xl bg-brand-cream"><p class="text-[10px] uppercase font-bold text-brand-roast/60">Produk aktif</p><p id="estu-admin-products" class="font-serif text-2xl font-bold">0</p></div>
+                                <div class="p-4 rounded-2xl bg-brand-cream"><p class="text-[10px] uppercase font-bold text-brand-roast/60">Item stok indikatif</p><p id="estu-admin-stock" class="font-serif text-2xl font-bold">0</p></div>
+                                <div class="p-4 rounded-2xl bg-brand-cream col-span-2 sm:col-span-1"><p class="text-[10px] uppercase font-bold text-brand-roast/60">Pesanan sesi ini</p><p id="estu-admin-orders" class="font-serif text-2xl font-bold">0</p></div>
+                            </div>
+                            <div id="estu-admin-stock-list" class="space-y-2"></div>
+                            <div class="mt-6"><h4 class="font-bold text-sm mb-3">Pesanan dari website</h4><div id="estu-admin-order-list" class="space-y-2 text-xs text-brand-roast/70">Belum ada pesanan yang dicatat pada sesi ini.</div></div>
+                        </div>
+
+                    <div id="admin-panel-testimonials" class="admin-panel hidden space-y-6">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-brand-espresso mb-4">Tambah Testimoni Pelanggan</h3>
+                            <form onsubmit="addTestimonial(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Nama & Kota / Profesi</label>
+                                        <input type="text" id="testi-author" placeholder="Contoh: Hendra Wijaya, Barista (Magelang)" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-brand-roast mb-1">Rating Bintang (1-5)</label>
+                                        <select id="testi-rating" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                            <option value="5">5 Bintang (Sempurna)</option>
+                                            <option value="4">4 Bintang (Sangat Bagus)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Isi Ulasan Pelanggan</label>
+                                    <textarea id="testi-quote" rows="2" placeholder="Tulis pengalaman pelanggan..." required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm"></textarea>
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-espresso text-white text-xs font-bold hover:bg-brand-terracotta transition-colors">
+                                        + Tambahkan Testimoni
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-brand-espresso mb-4">Daftar Testimoni Aktif</h3>
+                            <div id="admin-testimonial-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: KELOLA FAQ -->
+                    <div id="admin-panel-faq" class="admin-panel hidden space-y-6">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-brand-espresso mb-4">Tambah Pertanyaan Umum (FAQ)</h3>
+                            <form onsubmit="addFaqItem(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Pertanyaan</label>
+                                    <input type="text" id="faq-new-q" placeholder="Contoh: Apakah melayani pengiriman instan area Magelang?" required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-roast mb-1">Jawaban</label>
+                                    <textarea id="faq-new-a" rows="2" placeholder="Tulis jawaban lengkap..." required class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-espresso/15 text-sm"></textarea>
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-espresso text-white text-xs font-bold hover:bg-brand-terracotta transition-colors">
+                                        + Tambahkan FAQ
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-espresso/10 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-brand-espresso mb-4">Daftar FAQ Tampil</h3>
+                            <div id="admin-faq-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         10. SLIDE-OVER KERANJANG BELANJA & CHECKOUT WHATSAPP
+    ====================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Panel Keranjang -->
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-brand-cream shadow-2xl flex flex-col justify-between">
+            <!-- Header Keranjang -->
+            <div class="p-6 border-b border-brand-espresso/10 flex items-center justify-between bg-white">
+                <div>
+                    <h3 class="font-serif font-bold text-xl text-brand-espresso">Keranjang Pesanan</h3>
+                    <p class="text-xs text-brand-roast/70">Siap disangrai segar & dikirim dari Magelang</p>
+                </div>
+                <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-brand-sand hover:bg-brand-espresso hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Daftar Item Keranjang -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Item dirender lewat JS -->
+            </div>
+
+            <!-- Footer Checkout -->
+            <div class="p-6 bg-white border-t border-brand-espresso/10 space-y-4">
+                <div class="space-y-1.5">
+                    <label for="customer-name" class="text-xs font-bold text-brand-roast">Nama Pemesan / Kota Tujuan</label>
+                    <input type="text" id="customer-name" placeholder="Contoh: Budi - Jakarta Selatan" class="w-full px-4 py-2.5 rounded-xl border border-brand-espresso/20 text-sm focus:outline-none focus:border-brand-terracotta">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input id="customer-phone" class="estu-input" type="tel" placeholder="Nomor WhatsApp (opsional)">
+                    <input id="customer-city" class="estu-input" type="text" placeholder="Kota / Kabupaten tujuan">
+                </div>
+                <textarea id="customer-note" class="estu-input" rows="2" placeholder="Alamat singkat / catatan pesanan (opsional)"></textarea>
+
+                <div class="flex justify-between items-center pt-2">
+                    <span class="text-sm font-medium text-brand-roast">Total Estimasi:</span>
+                    <span id="cart-total" class="font-serif font-bold text-2xl text-brand-espresso">Rp 0</span>
+                </div>
+
+                <button onclick="checkoutWhatsApp()" class="w-full py-4 rounded-2xl bg-brand-forest hover:bg-brand-espresso text-white font-bold text-sm transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Pesan Sekarang via WhatsApp</span>
+                </button>
+                <p class="text-[11px] text-center text-brand-roast/60">
+                    Ongkos kirim akan dihitung otomatis oleh admin saat konfirmasi di WhatsApp.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-brand-espresso text-brand-cream px-5 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-brand-gold text-base"></i>
+        <span id="toast-message">Produk ditambahkan ke keranjang</span>
+    </div>
+
+    <!-- =====================================================================
+         11. JAVASCRIPT LOGIC (DATA PRODUK, ROAST INTERAKTIF, KERANJANG & CMS)
+    ====================================================================== -->
+    <script>
+        // 0. DEFAULT STATE & KONFIGURASI WEBSITE (BISA DIUBAH VIA AKUN ADMIN)
+        const defaultSiteConfig = {
+            brandName: "Estu Coffee",
+            logoImage: "",
+            bannerImage: "",
+            whatsapp: "6281234567890",
+            heroBadge: "7°22'S 110°19'E • Lereng Andong, Telomoyo & Grabag",
+            heroTitle: "Jejak Kabut & Tanah Vulkanik Magelang dalam Setiap Cangkir.",
+            heroSubtitle: "Dari kebun agroforestri lereng Andong, Telomoyo, hingga dataran tinggi Grabag—kami menyangrai biji kopi pilihan petani Magelang secara segar dan terukur untuk menghadirkan karakter rasa autentik Nusantara.",
+            featuredTitle: "Sekar Andong — Natural",
+            featuredDesc: "1.350 mdpl • Notes: Nangka Matang, Gula Aren, Bunga Melati",
+            featuredStatus: "Ready",
+            address: "Jogahan, Citrosono, Kec. Grabag,\nKabupaten Magelang, Jawa Tengah",
+            mapTitle: "Temukan Roastery Kami",
+            mapUrl: "",
+            mapQuery: "Jogahan, Citrosono, Grabag, Magelang, Jawa Tengah, Indonesia",
+            hours: "Senin – Sabtu: 09.00 – 17.00 WIB"
+        };
+
+        const defaultProducts = [
+            {
+                id: "prod-1",
+                name: "Sekar Andong — Natural",
+                category: "Arabika",
+                origin: "Lereng Gn. Andong, Ngablak (1.350 mdpl)",
+                process: "Natural",
+                roast: "Light-Medium",
+                notes: "Nangka Matang, Gula Aren, Melati",
+                desc: "Arabika varietas Lini S yang dijemur utuh selama 18 hari. Menghadirkan aroma buah tropis manis dan tekstur lembut.",
+                image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=700&q=80",
+                prices: { "200g": 85000, "500g": 195000, "1kg": 360000 }
+            },
+            {
+                id: "prod-2",
+                name: "Kabut Telomoyo — Full Wash",
+                category: "Arabika",
+                origin: "Lereng Gn. Telomoyo, Pakis (1.450 mdpl)",
+                process: "Full Wash",
+                roast: "Light",
+                notes: "Jeruk Keprok, Teh Hitam, Karamel",
+                desc: "Diproses dengan air mata air pegunungan Telomoyo. Sangat bersih, segar, dan cocok untuk penikmat V60 pagi hari.",
+                image: "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=700&q=80",
+                prices: { "200g": 82000, "500g": 190000, "1kg": 350000 }
+            },
+            {
+                id: "prod-3",
+                name: "Nangka Grabag — Eksotik Liberika",
+                category: "Liberika",
+                origin: "Dataran Tinggi Grabag (750 mdpl)",
+                process: "Honey Process",
+                roast: "Medium",
+                notes: "Nangka Madu, Dark Chocolate, Rempah Manis",
+                desc: "Harta karun tersembunyi dari kebun tua Grabag. Biji berukuran besar dengan aroma khas nangka yang unik dan manis.",
+                image: "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=700&q=80",
+                prices: { "200g": 78000, "500g": 180000, "1kg": 330000 }
+            },
+            {
+                id: "prod-4",
+                name: "Puncak Sumbing — Red Honey",
+                category: "Arabika",
+                origin: "Kaliangkrik, Lereng Sumbing (1.500 mdpl)",
+                process: "Red Honey",
+                roast: "Medium",
+                notes: "Apel Merah, Madu Hutan, Kacang Almond",
+                desc: "Lapisan lendir buah dibiarkan terkaramelisasi sempurna. Memberikan rasa manis tebal tanpa keasaman berlebih.",
+                image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&q=80",
+                prices: { "200g": 88000, "500g": 205000, "1kg": 380000 }
+            },
+            {
+                id: "prod-5",
+                name: "Bumi Tempuran — Fine Robusta",
+                category: "Robusta & Blend",
+                origin: "Perbukitan Tempuran (650 mdpl)",
+                process: "Natural Petik Merah",
+                roast: "Medium-Dark",
+                notes: "Cokelat Panggang, Gula Merah, Kacang Tanah",
+                desc: "Robusta petik merah pilihan yang disangrai bersih tanpa rasa gosong. Menghasilkan crema tebal dan kafein mantap.",
+                image: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=700&q=80",
+                prices: { "200g": 55000, "500g": 125000, "1kg": 225000 }
+            },
+            {
+                id: "prod-6",
+                name: "Estu Senja — House Blend (60:40)",
+                category: "Robusta & Blend",
+                origin: "Blend Arabika Andong & Robusta Tempuran",
+                process: "Wash & Natural",
+                roast: "Medium-Dark",
+                notes: "Cokelat Susu, Karamel, Biskuit Mentega",
+                desc: "Racikan khusus kedai kopi dan home barista untuk Es Kopi Susu Gula Aren maupun Cappuccino yang gurih dan manis.",
+                image: "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=700&q=80",
+                prices: { "200g": 68000, "500g": 155000, "1kg": 285000 }
+            }
+        ];
+
+        const defaultTestimonials = [
+            {
+                id: "testi-1",
+                quote: "Baru tahu Magelang punya Liberika Grabag seenak ini. Aroma nangkanya keluar banget pas diseduh V60, manisnya panjang tanpa rasa sepat.",
+                author: "Dimas Pratama, Home Brewer (Yogyakarta)",
+                rating: 5
+            },
+            {
+                id: "testi-2",
+                quote: "House Blend Estu Senja jadi andalan es kopi susu di kedai kami. Roasting-nya konsisten setiap minggu dan pengirimannya cepat.",
+                author: "Rina Kusuma, Owner Kedai Teduh (Semarang)",
+                rating: 5
+            }
+        ];
+
+        const defaultFaqs = [
+            {
+                id: "faq-1",
+                q: "Kapan biji kopi disangrai sebelum dikirim ke pembeli?",
+                a: "Kami menerapkan sistem Fresh Roast. Setiap pesanan yang masuk akan dikirim dari batch sangrai maksimal 1 hingga 5 hari sebelumnya. Tanggal sangrai (roast date) selalu tertera jelas pada bagian belakang kemasan katup satu arah (one-way valve)."
+            },
+            {
+                id: "faq-2",
+                q: "Sebaiknya saya membeli biji utuh (Whole Bean) atau bubuk giling?",
+                a: "Jika Anda memiliki penggiling kopi (grinder) di rumah, kami sangat menyarankan memilih Biji Utuh (Whole Bean) agar aroma volatil kopi tetap terjaga hingga sesaat sebelum diseduh. Namun jika belum memiliki grinder, pilih opsi gilingan sesuai alat seduh Anda—kami akan menggilingnya sesaat sebelum paket dikemas."
+            },
+            {
+                id: "faq-3",
+                q: "Apa itu masa 'Resting' setelah kopi disangrai?",
+                a: "Biji kopi yang baru saja disangrai masih melepaskan gas karbon dioksida (degassing). Untuk hasil ekstraksi dan rasa manis yang optimal, diamkan kopi dalam kemasan tertutup selama 5–7 hari sejak tanggal sangrai untuk metode seduh manual, dan 10–14 hari untuk kebutuhan espresso."
+            },
+            {
+                id: "faq-4",
+                q: "Apakah tersedia pengiriman ke seluruh Indonesia dan bisa lewat Marketplace?",
+                a: "Ya, kami mengirim dari Grabag, Kabupaten Magelang ke seluruh Indonesia menggunakan ekspedisi reguler maupun kargo. Anda dapat memesan langsung melalui keranjang belanja di website ini (terhubung otomatis ke WhatsApp admin) atau melalui toko resmi kami di Tokopedia dan Shopee."
+            }
+        ];
+
+        // State Aktif di Memori
+        let siteConfig = JSON.parse(JSON.stringify(defaultSiteConfig));
+        let products = JSON.parse(JSON.stringify(defaultProducts));
+        let testimonials = JSON.parse(JSON.stringify(defaultTestimonials));
+        let faqs = JSON.parse(JSON.stringify(defaultFaqs));
+        let isAdminLoggedIn = false;
+
+        // 1. DATA TINGKAT SANGRAI (ROAST LEVELS)
+        const roastProfiles = {
+            light: {
+                title: "Light Roast (Sangrai Terang)",
+                colorHex: "#A67B5B",
+                temp: "Suhu Akhir: ~196°C – 201°C (First Crack)",
+                desc: "Biji berwarna cokelat kayu manis tanpa minyak di permukaan. Karakter asli buah kopi dan kesegaran dari lereng gunung masih sangat dominan, dengan tingkat keasaman (acidity) yang cerah dan aroma bunga yang kuat.",
+                acidity: "Tinggi (Segar & Fruity)",
+                body: "Ringan seperti teh (Tea-like)",
+                brew: "V60, Kalita Wave, Chemex, Japanese Iced Coffee"
+            },
+            medium: {
+                title: "Medium Roast (Sangrai Sedang)",
+                colorHex: "#6F4E37",
+                temp: "Suhu Akhir: ~205°C – 212°C (Pasca First Crack)",
+                desc: "Titik keseimbangan paling harmonis. Gula alami di dalam biji terkaramelisasi sempurna, menciptakan rasa manis cokelat susu, karamel, dan kacang-kacangan yang menyatu dengan keasaman buah yang lembut.",
+                acidity: "Seimbang & Lembut",
+                body: "Sedang & Bulat (Round)",
+                brew: "AeroPress, French Press, V60, Tubruk Spesialti, Espresso Modern"
+            },
+            dark: {
+                title: "Medium-Dark / Dark Roast",
+                colorHex: "#362319",
+                temp: "Suhu Akhir: ~218°C – 225°C (Mendekati Second Crack)",
+                desc: "Biji berwarna cokelat tua pekat dengan sedikit kilau minyak alami. Keasaman hampir hilang, digantikan karakter cokelat hitam (dark chocolate), rempah panggang, dan tekstur kental yang kuat menembus campuran susu.",
+                acidity: "Rendah (Nyaman di Lambung)",
+                body: "Tebal & Pekat (Full Body)",
+                brew: "Mesin Espresso, Mokapot, Es Kopi Susu Gula Aren, Tubruk Klasik"
+            }
+        };
+
+        function selectRoast(level) {
+            const data = roastProfiles[level];
+            
+            // Update tampilan tombol aktif
+            document.querySelectorAll('.roast-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-terracotta', 'text-white');
+                btn.classList.add('bg-white/10', 'text-brand-cream');
+            });
+            const activeBtn = document.getElementById(`btn-roast-${level}`);
+            activeBtn.classList.remove('bg-white/10', 'text-brand-cream');
+            activeBtn.classList.add('bg-brand-terracotta', 'text-white');
+
+            // Render detail roast
+            const container = document.getElementById('roast-display');
+            container.innerHTML = `
+                <div class="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-white/5 border border-white/10 text-center">
+                    <div class="w-24 h-24 rounded-full shadow-inner flex items-center justify-center mb-4 border-4 border-white/15" style="background-color: ${data.colorHex};">
+                        <i class="fa-solid fa-mug-hot text-3xl text-white/90"></i>
+                    </div>
+                    <span class="text-xs font-mono text-brand-gold">${data.temp}</span>
+                    <h4 class="font-serif text-xl font-bold mt-1">${data.title}</h4>
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="text-sm sm:text-base text-brand-cream/90 leading-relaxed">${data.desc}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                            <span class="text-[11px] uppercase text-brand-gold font-bold block">Keasaman</span>
+                            <span class="text-xs font-medium">${data.acidity}</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                            <span class="text-[11px] uppercase text-brand-gold font-bold block">Tekstur (Body)</span>
+                            <span class="text-xs font-medium">${data.body}</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                            <span class="text-[11px] uppercase text-brand-gold font-bold block">Alat Seduh Ideal</span>
+                            <span class="text-xs font-medium">${data.brew}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Format Rupiah
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num).toLocaleString('id-ID');
+        }
+
+        // Render Katalog Produk
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-brand-roast/70 text-sm">Belum ada produk pada kategori ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prod => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-brand-espresso/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Gambar & Badge -->
+                        <div class="relative h-56 bg-brand-roast overflow-hidden">
+                            <img src="${prod.image || 'https://placehold.co/600x400/3D2B22/FAF7F2?text=Estu+Coffee'}" 
+                                 onerror="this.src='https://placehold.co/600x400/3D2B22/FAF7F2?text=${encodeURIComponent(prod.name)}'"
+                                 alt="${prod.name}" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 rounded-full bg-brand-espresso/85 backdrop-blur-xs text-white text-[11px] font-bold">
+                                    ${prod.category}
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-brand-cream/95 text-brand-espresso text-[11px] font-bold">
+                                    ${prod.process}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Detail Produk -->
+                        <div class="p-6">
+                            <p class="text-[11px] font-semibold text-brand-terracotta uppercase tracking-wider">${prod.origin}</p>
+                            <h3 class="font-serif text-xl font-bold text-brand-espresso mt-1">${prod.name}</h3>
+                            
+                            <!-- Tasting Notes Box -->
+                            <div class="mt-3 p-3 rounded-xl bg-brand-cream border border-brand-sand">
+                                <span class="text-[10px] uppercase font-bold text-brand-roast/60 block">Tasting Notes • ${prod.roast}</span>
+                                <p class="text-xs font-bold text-brand-forest mt-0.5"><i class="fa-solid fa-sparkles mr-1"></i> ${prod.notes}</p>
+                            </div>
+
+                            <p class="text-xs text-brand-roast/80 mt-3 leading-relaxed">${prod.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Konfigurator Berat, Gilingan & Tombol Beli -->
+                    <div class="px-6 pb-6 pt-2 space-y-3 border-t border-brand-sand/70">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <!-- Pilih Gramasi -->
+                            <div>
+                                <label class="text-[11px] font-bold text-brand-roast/70 block mb-1">Kemasan</label>
+                                <select id="weight-${prod.id}" onchange="updateCardPrice('${prod.id}')" class="w-full px-3 py-2 rounded-xl bg-brand-cream border border-brand-espresso/15 text-xs font-semibold focus:outline-none">
+                                    <option value="200g">200 Gram</option>
+                                    <option value="500g">500 Gram</option>
+                                    <option value="1kg">1 Kilogram</option>
+                                </select>
+                            </div>
+
+                            <!-- Pilih Gilingan -->
+                            <div>
+                                <label class="text-[11px] font-bold text-brand-roast/70 block mb-1">Profil Gilingan</label>
+                                <select id="grind-${prod.id}" class="w-full px-3 py-2 rounded-xl bg-brand-cream border border-brand-espresso/15 text-xs font-semibold focus:outline-none">
+                                    <option value="Biji Utuh (Whole Bean)">Biji Utuh (Whole Bean)</option>
+                                    <option value="Giling Kasar (Cold Brew/French Press)">Giling Kasar (Coarse)</option>
+                                    <option value="Giling Sedang (V60/Filter)">Giling Sedang (Medium)</option>
+                                    <option value="Giling Halus (Tubruk/Espresso)">Giling Halus (Fine)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <span class="text-[10px] text-brand-roast/60 block">Harga</span>
+                                <span id="price-display-${prod.id}" class="font-serif font-bold text-lg text-brand-espresso">
+                                    ${formatRupiah(prod.prices["200g"])}
+                                </span>
+                            </div>
+                            <button onclick="addToCart('${prod.id}')" class="px-5 py-3 rounded-xl bg-brand-espresso hover:bg-brand-terracotta text-white text-xs font-bold transition-colors flex items-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Tambah</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update harga dinamis pada kartu saat gramasi berubah
+        function updateCardPrice(prodId) {
+            const product = products.find(p => p.id === prodId);
+            const selectedWeight = document.getElementById(`weight-${prodId}`).value;
+            const priceEl = document.getElementById(`price-display-${prodId}`);
+            priceEl.textContent = formatRupiah(product.prices[selectedWeight]);
+        }
+
+        // Filter Kategori Produk
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-white');
+            });
+            event.target.classList.add('tab-active');
+            event.target.classList.remove('bg-white');
+            renderProducts(category);
+        }
+
+        // Render Testimoni & FAQ ke Website Pengunjung
+        function renderStorefrontDynamicSections() {
+            // Update Teks Hero & Footer dari siteConfig
+            document.title = `${siteConfig.brandName} | Kopi Spesialti Lereng Magelang`;
+            document.querySelector('header a span.font-serif').textContent = siteConfig.brandName;
+            document.getElementById('footer-brand-display').textContent = siteConfig.brandName;
+            document.querySelectorAll('.footer-brand-copy').forEach(el => el.textContent = siteConfig.brandName);
+
+            document.getElementById('hero-badge-display').textContent = siteConfig.heroBadge;
+            document.getElementById('hero-title-display').textContent = siteConfig.heroTitle;
+            document.getElementById('hero-subtitle-display').textContent = siteConfig.heroSubtitle;
+            document.getElementById('featured-title-display').textContent = siteConfig.featuredTitle;
+            document.getElementById('featured-desc-display').textContent = siteConfig.featuredDesc;
+            document.getElementById('featured-status-display').textContent = siteConfig.featuredStatus;
+            document.getElementById('footer-address-display').innerHTML = siteConfig.address.replace(/\n/g, '<br>');
+            document.getElementById('footer-hours-display').innerHTML = siteConfig.hours.replace(/\n/g, '<br>');
+            const mapQuery = siteConfig.mapQuery || siteConfig.address;
+            const mapEncoded = encodeURIComponent(mapQuery);
+            const mapFrame = document.getElementById('footer-map-frame');
+            const mapLink = document.getElementById('footer-map-link');
+            const mapTitle = document.getElementById('footer-map-title');
+            if (mapFrame) mapFrame.src = `https://www.google.com/maps?q=${mapEncoded}&output=embed`;
+            const mapHref = /^https?:\/\//i.test(siteConfig.mapUrl || '') ? siteConfig.mapUrl : `https://www.google.com/maps/search/?api=1&query=${mapEncoded}`;
+            if (mapLink) mapLink.href = mapHref;
+            document.getElementById('footer-address-link').href = mapHref;
+            if (mapTitle) mapTitle.textContent = siteConfig.mapTitle || 'Temukan Roastery Kami';
+
+            // Render Testimoni
+            const testiGrid = document.getElementById('testimonials-grid');
+            testiGrid.innerHTML = testimonials.map(t => {
+                const stars = Array(Number(t.rating)).fill('<i class="fa-solid fa-star"></i>').join('');
+                return `
+                    <div class="p-5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                        <div class="flex text-brand-gold text-xs mb-2 gap-0.5">${stars}</div>
+                        <p class="text-xs sm:text-sm leading-relaxed text-brand-cream/90 italic">"${t.quote}"</p>
+                        <p class="text-xs font-bold mt-3 text-brand-gold">— ${t.author}</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Render FAQ
+            const faqContainer = document.getElementById('faq-container');
+            faqContainer.innerHTML = faqs.map((item, idx) => `
+                <div class="border border-brand-espresso/15 rounded-2xl bg-white overflow-hidden">
+                    <button onclick="toggleFaq(${idx})" class="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-sm sm:text-base">
+                        <span>${item.q}</span>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="faq-icon-${idx}"></i>
+                    </button>
+                    <div id="faq-ans-${idx}" class="hidden px-6 pb-5 text-sm text-brand-roast/80 leading-relaxed border-t border-brand-sand pt-3">
+                        ${item.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. SISTEM KERANJANG BELANJA (CART)
+        let cart = [];
+
+        function addToCart(prodId) {
+            const product = products.find(p => p.id === prodId);
+            const weight = document.getElementById(`weight-${prodId}`).value;
+            const grind = document.getElementById(`grind-${prodId}`).value;
+            const price = product.prices[weight];
+
+            const cartKey = `${prodId}-${weight}-${grind}`;
+            const existing = cart.find(item => item.key === cartKey);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: cartKey,
+                    name: product.name,
+                    weight,
+                    grind,
+                    price,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} (${weight}) ditambahkan!`);
+        }
+
+        function changeQty(key, delta) {
+            const idx = cart.findIndex(item => item.key === key);
+            if (idx > -1) {
+                cart[idx].qty += delta;
+                if (cart[idx].qty <= 0) {
+                    cart.splice(idx, 1);
+                }
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalEl.textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-brand-sand mx-auto flex items-center justify-center text-brand-roast/40 text-2xl">
+                            <i class="fa-solid fa-mug-saucer"></i>
+                        </div>
+                        <p class="font-serif font-bold text-lg text-brand-espresso">Keranjang Masih Kosong</p>
+                        <p class="text-xs text-brand-roast/70 max-w-xs mx-auto">Pilih biji kopi favorit Anda dari etalase untuk mulai memesan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="p-4 rounded-2xl bg-white border border-brand-espresso/10 flex justify-between items-center gap-3">
+                    <div class="space-y-1">
+                        <h4 class="font-serif font-bold text-sm text-brand-espresso">${item.name}</h4>
+                        <p class="text-[11px] text-brand-roast/70">${item.weight} • ${item.grind}</p>
+                        <p class="text-xs font-bold text-brand-terracotta">${formatRupiah(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-brand-cream rounded-xl p-1 border border-brand-sand">
+                        <button onclick="changeQty('${item.key}', -1)" class="w-7 h-7 rounded-lg bg-white text-xs font-bold hover:bg-brand-espresso hover:text-white transition-colors">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="changeQty('${item.key}', 1)" class="w-7 h-7 rounded-lg bg-white text-xs font-bold hover:bg-brand-espresso hover:text-white transition-colors">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Checkout ke WhatsApp Business (Menggunakan nomor dinamis dari siteConfig)
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Keranjang belanja Anda masih kosong.");
+                return;
+            }
+
+            const customerName = document.getElementById('customer-name').value.trim() || "Pelanggan Website";
+            const phone = siteConfig.whatsapp;
+            
+            let message = `Halo *${siteConfig.brandName}*, saya ingin memesan biji kopi:\n\n`;
+            message += `*Pemesan:* ${customerName}\n`;
+            message += `*Rincian Pesanan:*\n`;
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                message += `${index + 1}. *${item.name}*\n   - Kemasan: ${item.weight} | Gilingan: ${item.grind}\n   - Jumlah: ${item.qty}x (${formatRupiah(subtotal)})\n`;
+            });
+
+            message += `\n*Total Estimasi:* ${formatRupiah(total)}\n`;
+            message += `Mohon info total beserta ongkos kirimnya. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function openB2BWhatsApp() {
+            const msg = `Halo ${siteConfig.brandName}, saya tertarik mengetahui katalog harga B2B / grosir untuk kedai kopi.`;
+            window.open(`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // =====================================================================
+        // 4. SISTEM AKUN PENGELOLA & DASHBOARD CMS TERPISAH
+        // =====================================================================
+        function switchView(viewName) {
+            const header = document.querySelector('header');
+            const storefront = document.getElementById('storefront-view');
+            const loginView = document.getElementById('admin-login-view');
+            const dashboardView = document.getElementById('admin-dashboard-view');
+
+            header.classList.add('hidden');
+            storefront.classList.add('hidden');
+            loginView.classList.add('hidden');
+            dashboardView.classList.add('hidden');
+
+            if (viewName === 'storefront') {
+                header.classList.remove('hidden');
+                storefront.classList.remove('hidden');
+                if (window.location.hash === '#admin' || window.location.hash === '#backend') {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                renderStorefrontDynamicSections();
+                renderProducts('all');
+            } else if (viewName === 'login') {
+                loginView.classList.remove('hidden');
+                window.location.hash = 'admin';
+            } else if (viewName === 'dashboard') {
+                dashboardView.classList.remove('hidden');
+                window.location.hash = 'admin';
+                populateAdminDashboard();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAdminPortal() {
+            if (isAdminLoggedIn) {
+                switchView('dashboard');
+            } else {
+                switchView('login');
+            }
+        }
+
+        function checkAdminRoute() {
+            const hash = window.location.hash.toLowerCase();
+            if (hash === '#admin' || hash === '#backend') {
+                openAdminPortal();
+            }
+        }
+
+        // Pintasan Keyboard Rahasia (Ctrl + Shift + A) untuk membuka Backend Admin
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                openAdminPortal();
+            }
+        });
+
+        // Pantau perubahan hash URL (#admin / #backend)
+        window.addEventListener('hashchange', checkAdminRoute);
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-username').value.trim();
+            const pass = document.getElementById('admin-password').value.trim();
+
+            if (user && pass === 'estu2026') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-active-user').textContent = user;
+                switchView('dashboard');
+                showToast('Selamat datang di Dashboard Pengelola!');
+            } else {
+                showToast('Kata sandi salah. Gunakan: estu2026');
+            }
+        }
+
+        function handleAdminLogout() {
+            isAdminLoggedIn = false;
+            switchView('storefront');
+            showToast('Anda telah keluar dari akun pengelola.');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.admin-nav-btn').forEach(b => {
+                b.classList.remove('bg-brand-espresso', 'text-white');
+                b.classList.add('bg-white', 'text-brand-espresso');
+            });
+
+            document.getElementById(`admin-panel-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`admin-tab-btn-${tabName}`);
+            activeBtn.classList.remove('bg-white', 'text-brand-espresso');
+            activeBtn.classList.add('bg-brand-espresso', 'text-white');
+        }
+
+        function populateAdminDashboard() {
+            // Isi Form Pengaturan Umum
+            document.getElementById('cfg-brand-name').value = siteConfig.brandName;
+            document.getElementById('cfg-whatsapp').value = siteConfig.whatsapp;
+            document.getElementById('cfg-hero-badge').value = siteConfig.heroBadge;
+            document.getElementById('cfg-hero-title').value = siteConfig.heroTitle;
+            document.getElementById('cfg-hero-subtitle').value = siteConfig.heroSubtitle;
+            document.getElementById('cfg-featured-title').value = siteConfig.featuredTitle;
+            document.getElementById('cfg-featured-desc').value = siteConfig.featuredDesc;
+            document.getElementById('cfg-featured-status').value = siteConfig.featuredStatus;
+            document.getElementById('cfg-address').value = siteConfig.address;
+            document.getElementById('cfg-map-url').value = siteConfig.mapUrl || '';
+            document.getElementById('cfg-hours').value = siteConfig.hours;
+            document.getElementById('cfg-map-title').value = siteConfig.mapTitle || 'Temukan Roastery Kami';
+            document.getElementById('cfg-map-query').value = siteConfig.mapQuery || siteConfig.address;
+
+            renderAdminLists();
+        }
+
+        function saveGeneralSettings(e) {
+            e.preventDefault();
+            siteConfig.brandName = document.getElementById('cfg-brand-name').value.trim();
+            siteConfig.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+            siteConfig.heroBadge = document.getElementById('cfg-hero-badge').value.trim();
+            siteConfig.heroTitle = document.getElementById('cfg-hero-title').value.trim();
+            siteConfig.heroSubtitle = document.getElementById('cfg-hero-subtitle').value.trim();
+            siteConfig.featuredTitle = document.getElementById('cfg-featured-title').value.trim();
+            siteConfig.featuredDesc = document.getElementById('cfg-featured-desc').value.trim();
+            siteConfig.featuredStatus = document.getElementById('cfg-featured-status').value.trim();
+            siteConfig.address = document.getElementById('cfg-address').value.trim();
+            siteConfig.mapUrl = document.getElementById('cfg-map-url').value.trim();
+            siteConfig.hours = document.getElementById('cfg-hours').value.trim();
+            siteConfig.mapTitle = document.getElementById('cfg-map-title').value.trim() || 'Temukan Roastery Kami';
+            siteConfig.mapQuery = document.getElementById('cfg-map-query').value.trim() || siteConfig.address;
+
+            renderStorefrontDynamicSections();
+            showToast("Pengaturan website berhasil diperbarui!");
+        }
+
+        function renderAdminLists() {
+            document.getElementById('admin-prod-count').textContent = products.length;
+            document.getElementById('admin-testi-count').textContent = testimonials.length;
+            document.getElementById('admin-faq-count').textContent = faqs.length;
+
+            // Render Daftar Produk di Admin
+            const prodList = document.getElementById('admin-product-list');
+            prodList.innerHTML = products.map(p => `
+                <div class="p-4 rounded-2xl bg-brand-cream border border-brand-espresso/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-brand-espresso text-white text-[10px] font-bold">${p.category}</span>
+                            <span class="text-xs font-semibold text-brand-terracotta">${p.process} • ${p.roast}</span>
+                        </div>
+                        <h4 class="font-serif font-bold text-base text-brand-espresso">${p.name}</h4>
+                        <p class="text-xs text-brand-roast/75">200g: <strong>${formatRupiah(p.prices['200g'])}</strong> | 500g: <strong>${formatRupiah(p.prices['500g'])}</strong> | 1kg: <strong>${formatRupiah(p.prices['1kg'])}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editProductInAdmin('${p.id}')" class="px-3.5 py-2 rounded-xl bg-white border border-brand-espresso/15 hover:bg-brand-espresso hover:text-white text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-pen"></i> Edit
+                        </button>
+                        <button onclick="deleteProductInAdmin('${p.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Daftar Testimoni di Admin
+            const testiList = document.getElementById('admin-testimonial-list');
+            testiList.innerHTML = testimonials.map(t => `
+                <div class="p-4 rounded-2xl bg-brand-cream border border-brand-espresso/10 flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-bold text-brand-forest">${t.author} (${t.rating} ★)</p>
+                        <p class="text-xs text-brand-roast/80 mt-1 italic">"${t.quote}"</p>
+                    </div>
+                    <button onclick="deleteTestimonial('${t.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white text-xs font-bold shrink-0">
+                        Hapus
+                    </button>
+                </div>
+            `).join('');
+
+            // Render Daftar FAQ di Admin
+            const faqList = document.getElementById('admin-faq-list');
+            faqList.innerHTML = faqs.map(f => `
+                <div class="p-4 rounded-2xl bg-brand-cream border border-brand-espresso/10 flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-bold text-brand-espresso">${f.q}</p>
+                        <p class="text-xs text-brand-roast/80 mt-1">${f.a}</p>
+                    </div>
+                    <button onclick="deleteFaqItem('${f.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white text-xs font-bold shrink-0">
+                        Hapus
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // CRUD Produk di Admin
+        function saveProductForm(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-prod-id').value;
+            const prodObj = {
+                id: editId || 'prod-' + Date.now(),
+                name: document.getElementById('prod-name').value.trim(),
+                category: document.getElementById('prod-category').value,
+                origin: document.getElementById('prod-origin').value.trim(),
+                process: document.getElementById('prod-process').value.trim(),
+                roast: document.getElementById('prod-roast').value.trim(),
+                notes: document.getElementById('prod-notes').value.trim(),
+                image: document.getElementById('prod-image').value.trim() || "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=700&q=80",
+                desc: document.getElementById('prod-desc').value.trim(),
+                prices: {
+                    "200g": Number(document.getElementById('prod-price-200').value),
+                    "500g": Number(document.getElementById('prod-price-500').value),
+                    "1kg": Number(document.getElementById('prod-price-1000').value)
+                }
+            };
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx > -1) products[idx] = prodObj;
+                showToast("Produk berhasil diperbarui!");
+            } else {
+                products.unshift(prodObj);
+                showToast("Produk baru ditambahkan ke etalase!");
+            }
+
+            resetProductForm();
+            renderAdminLists();
+            renderProducts('all');
+        }
+
+        function editProductInAdmin(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-origin').value = p.origin;
+            document.getElementById('prod-process').value = p.process;
+            document.getElementById('prod-roast').value = p.roast;
+            document.getElementById('prod-notes').value = p.notes;
+            document.getElementById('prod-image').value = p.image;
+            document.getElementById('prod-desc').value = p.desc;
+            document.getElementById('prod-price-200').value = p.prices['200g'];
+            document.getElementById('prod-price-500').value = p.prices['500g'];
+            document.getElementById('prod-price-1000').value = p.prices['1kg'];
+
+            document.getElementById('prod-form-heading').textContent = `Edit Produk: ${p.name}`;
+            document.getElementById('prod-submit-label').textContent = "Simpan Perubahan";
+            document.getElementById('btn-cancel-edit-prod').classList.remove('hidden');
+            document.getElementById('admin-panel-products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetProductForm() {
+            document.getElementById('edit-prod-id').value = '';
+            document.getElementById('prod-name').value = '';
+            document.getElementById('prod-origin').value = '';
+            document.getElementById('prod-process').value = '';
+            document.getElementById('prod-roast').value = '';
+            document.getElementById('prod-notes').value = '';
+            document.getElementById('prod-image').value = '';
+            document.getElementById('prod-desc').value = '';
+            document.getElementById('prod-price-200').value = '';
+            document.getElementById('prod-price-500').value = '';
+            document.getElementById('prod-price-1000').value = '';
+
+            document.getElementById('prod-form-heading').textContent = "Tambah Produk Biji Kopi Baru";
+            document.getElementById('prod-submit-label').textContent = "Simpan ke Etalase";
+            document.getElementById('btn-cancel-edit-prod').classList.add('hidden');
+        }
+
+        function deleteProductInAdmin(id) {
+            products = products.filter(p => p.id !== id);
+            renderAdminLists();
+            renderProducts('all');
+            showToast("Produk dihapus dari etalase.");
+        }
+
+        // CRUD Testimoni di Admin
+        function addTestimonial(e) {
+            e.preventDefault();
+            testimonials.push({
+                id: 'testi-' + Date.now(),
+                author: document.getElementById('testi-author').value.trim(),
+                rating: Number(document.getElementById('testi-rating').value),
+                quote: document.getElementById('testi-quote').value.trim()
+            });
+            document.getElementById('testi-author').value = '';
+            document.getElementById('testi-quote').value = '';
+            renderAdminLists();
+            renderStorefrontDynamicSections();
+            showToast("Testimoni ditambahkan!");
+        }
+
+        function deleteTestimonial(id) {
+            testimonials = testimonials.filter(t => t.id !== id);
+            renderAdminLists();
+            renderStorefrontDynamicSections();
+            showToast("Testimoni dihapus.");
+        }
+
+        // CRUD FAQ di Admin
+        function addFaqItem(e) {
+            e.preventDefault();
+            faqs.push({
+                id: 'faq-' + Date.now(),
+                q: document.getElementById('faq-new-q').value.trim(),
+                a: document.getElementById('faq-new-a').value.trim()
+            });
+            document.getElementById('faq-new-q').value = '';
+            document.getElementById('faq-new-a').value = '';
+            renderAdminLists();
+            renderStorefrontDynamicSections();
+            showToast("FAQ baru ditambahkan!");
+        }
+
+        function deleteFaqItem(id) {
+            faqs = faqs.filter(f => f.id !== id);
+            renderAdminLists();
+            renderStorefrontDynamicSections();
+            showToast("FAQ dihapus.");
+        }
+
+        function resetAllWebsiteData() {
+            if (!confirm("Reset akan mengembalikan seluruh konten ke data awal. Lanjutkan?")) return;
+            siteConfig = JSON.parse(JSON.stringify(defaultSiteConfig));
+            products = JSON.parse(JSON.stringify(defaultProducts));
+            testimonials = JSON.parse(JSON.stringify(defaultTestimonials));
+            faqs = JSON.parse(JSON.stringify(defaultFaqs));
+            populateAdminDashboard();
+            renderStorefrontDynamicSections();
+            renderProducts('all');
+            showToast("Seluruh konten website dikembalikan ke pengaturan awal.");
+        }
+
+        // 5. UI HELPERS (DRAWER, MOBILE MENU, FAQ, TOAST)
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleFaq(index) {
+            const ans = document.getElementById(`faq-ans-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2600);
+        }
+
+        // Inisialisasi Halaman saat Dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            selectRoast('light');
+            renderStorefrontDynamicSections();
+            renderProducts('all');
+            updateCartUI();
+            checkAdminRoute();
+        });
+    </script>
+
+<script id="estu-enhancements">
+(function(){
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let estuCategory = 'all';
+    const estuFavorites = new Set();
+    const estuOrders = [];
+    // Local in-memory stock indicators are editable during this browser session only.
+    products.forEach(p => { if (!Number.isFinite(p.stock)) p.stock = 20; if (!p.roastDate) p.roastDate = ''; if (!p.batchCode) p.batchCode = 'LOT-' + String(p.id).replace(/[^0-9]/g,'').padStart(3,'0'); });
+
+    window.estuApplyCatalogFilters = function(){
+        const q = (document.getElementById('estu-search')?.value || '').trim().toLowerCase();
+        const sort = document.getElementById('estu-sort')?.value || 'featured';
+        let list = estuCategory === 'all' ? [...products] : products.filter(p => p.category === estuCategory);
+        if(q) list = list.filter(p => [p.name,p.origin,p.process,p.roast,p.notes,p.desc,p.category].join(' ').toLowerCase().includes(q));
+        if(sort==='price-asc') list.sort((a,b)=>a.prices['200g']-b.prices['200g']);
+        if(sort==='price-desc') list.sort((a,b)=>b.prices['200g']-a.prices['200g']);
+        if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name,'id'));
+        const grid = document.getElementById('product-grid');
+        document.getElementById('estu-result-count').textContent = `Menampilkan ${list.length} dari ${products.length} produk`;
+        document.getElementById('estu-fav-count').textContent = estuFavorites.size;
+        if(!list.length){grid.innerHTML='<div class="col-span-full text-center py-12 text-brand-roast/70 text-sm">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';return;}
+        grid.innerHTML = list.map(prod => {
+            const pid=escapeHTML(prod.id), name=escapeHTML(prod.name), img=escapeHTML(prod.image || 'https://placehold.co/600x400/3D2B22/FAF7F2?text=Estu+Coffee');
+            const stock=Number.isFinite(prod.stock)?prod.stock:20;
+            const stockLabel=stock<=0?'Stok habis':stock<=5?`Sisa ${stock} paket`:'Tersedia';
+            return `<article class="bg-white rounded-3xl overflow-hidden border border-brand-espresso/10 shadow-sm flex flex-col justify-between">
+              <div><div class="relative h-56 bg-brand-roast overflow-hidden"><img src="${img}" onerror="this.src='https://placehold.co/600x400/3D2B22/FAF7F2?text=Estu+Coffee'" alt="${name}" class="w-full h-full object-cover">
+                <div class="absolute top-4 left-4 flex gap-2"><span class="px-3 py-1 rounded-full bg-brand-espresso/85 text-white text-[11px] font-bold">${escapeHTML(prod.category)}</span><span class="px-3 py-1 rounded-full bg-brand-cream/95 text-brand-espresso text-[11px] font-bold">${escapeHTML(prod.process)}</span></div>
+                <button class="estu-fav" aria-label="Simpan favorit" onclick="estuToggleFavorite('${pid}')"><i class="${estuFavorites.has(prod.id)?'fa-solid':'fa-regular'} fa-heart"></i></button>
+              </div>
+              <div class="p-6"><p class="text-[11px] font-semibold text-brand-terracotta uppercase tracking-wider">${escapeHTML(prod.origin)}</p><h3 class="font-serif text-xl font-bold mt-1">${name}</h3>
+                <div class="mt-3 p-3 rounded-xl bg-brand-cream border border-brand-sand"><span class="text-[10px] uppercase font-bold text-brand-roast/60 block">Tasting Notes • ${escapeHTML(prod.roast)}</span><p class="text-xs font-bold text-brand-forest mt-1">${escapeHTML(prod.notes)}</p></div>
+                <p class="text-xs text-brand-roast/80 mt-3 leading-relaxed">${escapeHTML(prod.desc)}</p>
+                <div class="flex flex-wrap gap-2 mt-3"><span class="estu-pill">${stockLabel}</span><span class="text-[10px] text-brand-roast/55 self-center">${escapeHTML(prod.batchCode||'Lot Estu')} · Sangrai: ${escapeHTML(prod.roastDate||'cek admin')}</span></div>
+              </div></div>
+              <div class="px-6 pb-6 pt-2 space-y-3 border-t border-brand-sand/70"><div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-[11px] font-bold block mb-1">Kemasan</label><select id="weight-${pid}" onchange="updateCardPrice('${pid}')" class="w-full px-3 py-2 rounded-xl bg-brand-cream border border-brand-espresso/15 text-xs font-semibold"><option value="200g">200 Gram</option><option value="500g">500 Gram</option><option value="1kg">1 Kilogram</option></select></div>
+                <div><label class="text-[11px] font-bold block mb-1">Profil Gilingan</label><select id="grind-${pid}" class="w-full px-3 py-2 rounded-xl bg-brand-cream border border-brand-espresso/15 text-xs font-semibold"><option value="Biji Utuh (Whole Bean)">Biji Utuh</option><option value="Giling Kasar (Cold Brew/French Press)">Giling Kasar</option><option value="Giling Sedang (V60/Filter)">Giling Sedang</option><option value="Giling Halus (Tubruk/Espresso)">Giling Halus</option></select></div>
+              </div><div class="flex items-center justify-between pt-2"><div><span class="text-[10px] text-brand-roast/60 block">Mulai dari</span><span id="price-display-${pid}" class="font-serif font-bold text-lg">${formatRupiah(prod.prices['200g'])}</span></div><button ${stock<=0?'disabled':''} onclick="addToCart('${pid}')" class="px-5 py-3 rounded-xl bg-brand-espresso hover:bg-brand-terracotta disabled:opacity-40 text-white text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i>Tambah</button></div></div>
+            </article>`;
+        }).join('');
+    };
+    window.filterProducts = function(category){
+        estuCategory=category;
+        document.querySelectorAll('.filter-btn').forEach(btn=>{btn.classList.remove('tab-active');btn.classList.add('bg-white');});
+        const btn=[...document.querySelectorAll('.filter-btn')].find(b=>(b.getAttribute('onclick')||'').includes(`'${category}'`));
+        if(btn){btn.classList.add('tab-active');btn.classList.remove('bg-white');}
+        estuApplyCatalogFilters();
+    };
+    window.estuToggleFavorite = function(id){if(estuFavorites.has(id))estuFavorites.delete(id);else estuFavorites.add(id);estuApplyCatalogFilters();showToast(estuFavorites.has(id)?'Ditambahkan ke favorit':'Dihapus dari favorit');};
+    window.estuShowWishlist = function(){
+        if(!estuFavorites.size){showToast('Belum ada produk favorit.');return;}
+        const names=products.filter(p=>estuFavorites.has(p.id)).map(p=>p.name).join(', ');
+        showToast('Favorit: '+names.slice(0,110));
+        document.getElementById('estu-search').value='';
+        estuCategory='all'; estuApplyCatalogFilters();
+    };
+    window.estuFindCoffee = function(){
+        const taste=document.querySelector('input[name="estu-flavor"]:checked')?.value||'fruity';
+        const keys={fruity:['Jeruk','Teh','Melati','buah','floral'],sweet:['Gula','Karamel','Madu','manis','Nangka'],bold:['Cokelat','Kacang','Dark','rempah'],unique:['Nangka','Liberika','Rempah','eksotik']};
+        const ranked=products.map(p=>({p,score:keys[taste].reduce((s,k)=>s+([p.notes,p.desc,p.name,p.category].join(' ').toLowerCase().includes(k.toLowerCase())?1:0),0)})).sort((a,b)=>b.score-a.score);
+        const chosen=ranked[0]?.p; const el=document.getElementById('estu-flavor-result');
+        if(!chosen){el.textContent='Belum ada produk yang cocok dengan preferensi ini.';el.classList.remove('hidden');return;}
+        el.innerHTML=`<strong class="block">${escapeHTML(chosen.name)}</strong><span class="text-xs">${escapeHTML(chosen.notes)} • ${escapeHTML(chosen.origin)}</span><button class="estu-ghost mt-3 block" onclick="document.getElementById('katalog').scrollIntoView({behavior:'smooth'});document.getElementById('estu-search').value='${escapeHTML(chosen.name)}';estuApplyCatalogFilters()">Lihat produk</button>`;
+        el.classList.remove('hidden');
+    };
+    window.estuCalcBrew = function(){
+        const dose=Math.max(0,Number(document.getElementById('estu-dose').value)||0), ratio=Math.max(0,Number(document.getElementById('estu-ratio').value)||0);
+        document.getElementById('estu-water-result').textContent=Math.round(dose*ratio)+' ml';
+    };
+    window.addToCart = function(prodId){
+        const product=products.find(p=>p.id===prodId); if(!product)return;
+        if((product.stock??20)<=0){showToast('Stok produk sedang habis.');return;}
+        const weight=document.getElementById(`weight-${prodId}`).value, grind=document.getElementById(`grind-${prodId}`).value, price=product.prices[weight];
+        const key=`${prodId}-${weight}-${grind}`, existing=cart.find(i=>i.key===key);
+        if(existing)existing.qty+=1;else cart.push({key,name:product.name,weight,grind,price,qty:1,productId:prodId});
+        updateCartUI();showToast(`${product.name} (${weight}) ditambahkan!`);
+    };
+    const originalCheckout=window.checkoutWhatsApp;
+    window.checkoutWhatsApp=function(){
+        if(!cart.length){showToast('Keranjang belanja Anda masih kosong.');return;}
+        const customerName=document.getElementById('customer-name')?.value.trim()||'Pelanggan Website';
+        const phone=siteConfig.whatsapp;
+        const customerPhone=document.getElementById('customer-phone')?.value.trim()||'-';
+        const city=document.getElementById('customer-city')?.value.trim()||'-';
+        const note=document.getElementById('customer-note')?.value.trim()||'-';
+        const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+        const order={id:'ESTU-'+Date.now().toString().slice(-7),date:new Date().toLocaleString('id-ID'),name:customerName,phone:customerPhone,city,note,total,items:cart.map(i=>({...i}))};
+        estuOrders.unshift(order);
+        const lines=cart.map((i,n)=>`${n+1}. *${i.name}* | ${i.weight} | ${i.grind} | ${i.qty}x = ${formatRupiah(i.price*i.qty)}`).join('\n');
+        const message=`Halo *${siteConfig.brandName}*, saya ingin memesan:\n*ID Pesanan:* ${order.id}\n*Nama:* ${customerName}\n*No. HP:* ${customerPhone}\n*Kota:* ${city}\n\n${lines}\n\n*Total estimasi:* ${formatRupiah(total)}\n*Catatan:* ${note}\nMohon konfirmasi stok dan ongkir. Terima kasih.`;
+        estuRenderAdminOps();
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank');
+        showToast(`Pesanan ${order.id} disiapkan di WhatsApp`);
+    };
+    window.estuRenderAdminOps=function(){
+        const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+        set('estu-admin-products',products.length);set('estu-admin-stock',products.reduce((s,p)=>s+(Number(p.stock)||0),0));set('estu-admin-orders',estuOrders.length);
+        const stock=document.getElementById('estu-admin-stock-list'), orders=document.getElementById('estu-admin-order-list');
+        if(stock)stock.innerHTML=products.map(p=>`<div class="grid grid-cols-1 sm:grid-cols-[1fr_100px_150px] items-center gap-2 p-3 rounded-xl bg-brand-cream text-xs"><span><strong class="block">${escapeHTML(p.name)}</strong><span class="text-[10px] text-brand-roast/60">${escapeHTML(p.batchCode||'LOT')}</span></span><label class="text-[10px]">Stok paket<input class="estu-input mt-1" type="number" min="0" value="${Number(p.stock)||0}" onchange="estuSetStock('${escapeHTML(p.id)}',this.value)"></label><label class="text-[10px]">Tanggal sangrai<input class="estu-input mt-1" type="date" value="${escapeHTML(p.roastDate||'')}" onchange="estuSetRoastDate('${escapeHTML(p.id)}',this.value)"></label></div>`).join('');
+        if(orders)orders.innerHTML=estuOrders.length?estuOrders.map(o=>`<div class="p-3 rounded-xl bg-brand-cream flex flex-wrap justify-between gap-2"><span><strong>${o.id}</strong> · ${escapeHTML(o.name)} · ${o.date}</span><strong>${formatRupiah(o.total)}</strong></div>`).join(''):'Belum ada pesanan yang dicatat pada sesi ini.';
+    };
+    window.estuSetStock=function(id,value){const p=products.find(x=>x.id===id);if(!p)return;p.stock=Math.max(0,Math.floor(Number(value)||0));estuRenderAdminOps();estuApplyCatalogFilters();showToast('Stok sesi ini diperbarui');};
+    window.estuSetRoastDate=function(id,value){const p=products.find(x=>x.id===id);if(!p)return;p.roastDate=value;estuRenderAdminOps();estuApplyCatalogFilters();showToast('Tanggal sangrai diperbarui');};
+    window.estuExportOrders=function(){
+        if(!estuOrders.length){showToast('Belum ada pesanan untuk diekspor.');return;}
+        const rows=[['ID','Tanggal','Nama','Telepon','Kota','Total','Catatan'],...estuOrders.map(o=>[o.id,o.date,o.name,o.phone,o.city,o.total,o.note])];
+        const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+        const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='estu-coffee-pesanan.csv';a.click();URL.revokeObjectURL(a.href);
+    };
+    // Keep all existing data-management features and refresh the operational panel on admin access.
+    const oldPopulate=window.populateAdminDashboard;
+    window.populateAdminDashboard=function(){if(oldPopulate)oldPopulate();estuRenderAdminOps();};
+    document.addEventListener('DOMContentLoaded',()=>{estuCalcBrew();estuApplyCatalogFilters();});
+})();
+</script>
+
+
+<script id="estu-media-management">
+(function(){
+ const $=id=>document.getElementById(id);
+ const say=m=>{const el=$('estu-media-status');if(el)el.textContent=m;if(typeof showToast==='function')showToast(m);};
+ const maxBytes=5*1024*1024;
+ function readImage(file){return new Promise((resolve,reject)=>{
+  if(!file||!file.type.startsWith('image/'))return reject(Error('Pilih file gambar yang valid.'));
+  if(file.size>maxBytes)return reject(Error('Ukuran gambar maksimal 5 MB.'));
+  const r=new FileReader();r.onerror=()=>reject(Error('Gagal membaca gambar.'));
+  r.onload=()=>{const im=new Image();im.onerror=()=>reject(Error('Gambar tidak dapat dibuka.'));
+   im.onload=()=>{const scale=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.86));};
+   im.src=r.result;};r.readAsDataURL(file);
+ });}
+ function download(data,name){if(!data){say('Aset belum tersedia.');return;}const a=document.createElement('a');a.href=data;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+ function applyAssets(){
+  const logo=siteConfig.logoImage||'',banner=siteConfig.bannerImage||'';
+  const lp=$('estu-logo-preview'),le=$('estu-logo-empty'),bp=$('estu-banner-preview'),be=$('estu-banner-empty');
+  if(lp){lp.src=logo;lp.classList.toggle('hidden',!logo);le?.classList.toggle('hidden',!!logo);}
+  if(bp){bp.src=banner;bp.classList.toggle('hidden',!banner);be?.classList.toggle('hidden',!!banner);}
+  const brand=document.querySelector('header a.flex.items-center');
+  if(brand){let img=brand.querySelector('.estu-live-logo'),emblem=brand.querySelector('div.w-10.h-10');
+   if(logo){if(!img){img=document.createElement('img');img.className='estu-live-logo w-10 h-10 rounded-full object-contain bg-white p-1';if(emblem)emblem.replaceWith(img);else brand.prepend(img);}img.src=logo;img.alt='Estu Coffee logo';}
+   else if(img)img.remove();}
+  const hero=$('hero-title-display')?.closest('section');
+  if(hero){hero.style.backgroundImage=banner?`linear-gradient(90deg,rgba(247,243,236,.94),rgba(247,243,236,.72)),url("${banner}")`:'';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';}
+ }
+ window.estuUploadBrandAsset=async(kind,input)=>{try{const data=await readImage(input.files[0]);siteConfig[kind==='logo'?'logoImage':'bannerImage']=data;applyAssets();say((kind==='logo'?'Logo':'Banner')+' berhasil diperbarui. Unduh backup agar tidak hilang saat halaman dimuat ulang.');}catch(e){say(e.message);}input.value='';};
+ window.estuHandleProductImage=async input=>{try{const data=await readImage(input.files[0]);$('prod-image').value=data;const im=$('prod-image-preview');im.src=data;im.classList.remove('hidden');say('Foto siap disimpan bersama produk.');}catch(e){say(e.message);}input.value='';};
+ window.estuDownloadAsset=kind=>download(siteConfig[kind==='logo'?'logoImage':'bannerImage'],`estu-coffee-${kind}.jpg`);
+ window.estuDownloadMediaBackup=()=>{
+  const data={format:'estu-coffee-media-backup',version:1,createdAt:new Date().toISOString(),siteAssets:{logoImage:siteConfig.logoImage||'',bannerImage:siteConfig.bannerImage||''},productImages:products.map(p=>({id:p.id,name:p.name,image:p.image||''}))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='estu-coffee-media-backup.json';a.click();URL.revokeObjectURL(url);say('Backup semua media berhasil diunduh.');
+ };
+ window.estuImportMediaBackup=input=>{
+  const f=input.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(d.format!=='estu-coffee-media-backup'||!d.siteAssets)throw Error('Format backup tidak dikenali.');
+   if(!confirm('Pulihkan logo, banner, dan foto produk dari backup?'))return;
+   siteConfig.logoImage=d.siteAssets.logoImage||'';siteConfig.bannerImage=d.siteAssets.bannerImage||'';
+   (d.productImages||[]).forEach(x=>{const p=products.find(y=>y.id===x.id);if(p&&x.image)p.image=x.image;});
+   applyAssets();if(typeof renderProducts==='function')renderProducts('all');if(typeof renderAdminLists==='function')renderAdminLists();say('Backup media berhasil dipulihkan.');
+  }catch(e){say(e.message||'Gagal memulihkan backup.');}};r.onerror=()=>say('File backup gagal dibaca.');r.readAsText(f);input.value='';
+ };
+ const edit=window.editProductInAdmin;
+ if(edit)window.editProductInAdmin=function(id){edit(id);const p=products.find(x=>x.id===id),im=$('prod-image-preview');if(p?.image){im.src=p.image;im.classList.remove('hidden');}};
+ const reset=window.resetProductForm;
+ if(reset)window.resetProductForm=function(){reset();$('prod-image-preview')?.classList.add('hidden');};
+ document.addEventListener('DOMContentLoaded',applyAssets);
+ setTimeout(applyAssets,300);
+})();
+</script>
+
+</body>
+</html>
